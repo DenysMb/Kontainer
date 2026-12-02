@@ -62,6 +62,13 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+  <release version="1.7.0" date="2026-12-02">
+    <description>
+      <p>Add support for creating and managing Kapsule containers alongside Distrobox containers.</p>
+      <p>Add a shared image selection interface with search and custom image support for both backends.</p>
+      <p>Add Simplified Chinese and Ukrainian translations.</p>
+    </description>
+  </release>
   <release version="1.6.2" date="2026-08-22">
     <description>
       <p>Add Georgian translation, making Kontainer available in a new language.</p>

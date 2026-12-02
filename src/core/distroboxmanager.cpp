@@ -6,6 +6,7 @@
  */
 
 #include "distroboxmanager.h"
+#include "containers/containerstates.h"
 #include "distroboxcli.h"
 #include "distrocolors.h"
 #include "packageinstallcommand.h"
@@ -255,6 +256,70 @@ DistroboxManager::DistroboxManager(QObject *parent)
 QString DistroboxManager::listContainers()
 {
     return DistroboxCli::containersJson();
+}
+
+QString DistroboxManager::id() const
+{
+    return QString::fromLatin1(ContainerBackendIds::Distrobox);
+}
+
+bool DistroboxManager::isAvailable() const
+{
+    return isContainerEngineAvailable();
+}
+
+QString DistroboxManager::version() const
+{
+    return DistroboxCli::distroboxVersion();
+}
+
+QList<ContainerEntry> DistroboxManager::containers() const
+{
+    const QString json = DistroboxCli::containersJson();
+    if (json.isEmpty()) {
+        return {};
+    }
+
+    QList<ContainerEntry> entries;
+    QJsonParseError parseError;
+    const QJsonDocument doc = QJsonDocument::fromJson(json.toUtf8(), &parseError);
+    if (parseError.error != QJsonParseError::NoError || !doc.isArray()) {
+        return entries;
+    }
+
+    const QJsonArray array = doc.array();
+    entries.reserve(array.size());
+    for (const QJsonValue &value : array) {
+        const QJsonObject object = value.toObject();
+        ContainerEntry entry;
+        entry.name = object.value(u"name"_s).toString();
+        entry.image = object.value(u"image"_s).toString();
+        entry.backend = QString::fromLatin1(ContainerBackendIds::Distrobox);
+        entry.status = object.value(u"status"_s).toString();
+        entry.state = ContainerStateMapping::fromDistroboxStatus(entry.status);
+        entries.append(entry);
+    }
+    return entries;
+}
+
+QStringList DistroboxManager::supportedActions() const
+{
+    return {
+        QString::fromLatin1(ContainerActions::Start),
+        QString::fromLatin1(ContainerActions::Stop),
+        QString::fromLatin1(ContainerActions::Restart),
+        QString::fromLatin1(ContainerActions::Terminal),
+        QString::fromLatin1(ContainerActions::Remove),
+        QString::fromLatin1(ContainerActions::Create),
+        QString::fromLatin1(ContainerActions::Upgrade),
+        QString::fromLatin1(ContainerActions::UpgradeAll),
+        QString::fromLatin1(ContainerActions::Clone),
+        QString::fromLatin1(ContainerActions::Assemble),
+        QString::fromLatin1(ContainerActions::ManageApplications),
+        QString::fromLatin1(ContainerActions::ManageBinaries),
+        QString::fromLatin1(ContainerActions::InstallPackage),
+        QString::fromLatin1(ContainerActions::Stats),
+    };
 }
 
 // Lists all available container images in JSON format

@@ -18,6 +18,45 @@ Kirigami.Dialog {
 
     width: Math.min(root.width - Kirigami.Units.largeSpacing * 4, Kirigami.Units.gridUnit * 30)
 
+    Kirigami.Separator {
+        objectName: "dialogHeaderSeparator"
+        parent: createDialog.header
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+    }
+
+    property var availableBackends: ["distrobox"]
+    property string backend: availableBackends.includes("distrobox") ? "distrobox" : "kapsule"
+    property string kapsuleImage: "images:archlinux"
+    property var schemaSections: []
+    property bool schemaLoaded: false
+    property string loadedSchema: ""
+    property var optionValues: ({})
+    property string validationError: ""
+    property bool kapsuleAdvancedOpen: false
+    readonly property var presetImages: [
+        "images:almalinux/10", "images:almalinux/10/cloud", "images:almalinux/8", "images:almalinux/8/cloud", "images:almalinux/9", "images:almalinux/9/cloud",
+        "images:alpine/3.21", "images:alpine/3.21/cloud", "images:alpine/3.21/tinycloud", "images:alpine/3.22", "images:alpine/3.22/cloud", "images:alpine/3.22/tinycloud",
+        "images:alpine/3.23", "images:alpine/3.23/cloud", "images:alpine/3.23/tinycloud", "images:alpine/3.24", "images:alpine/3.24/cloud", "images:alpine/3.24/tinycloud",
+        "images:alpine/edge", "images:alpine/edge/cloud", "images:alpine/edge/tinycloud", "images:alt/Sisyphus", "images:alt/p11", "images:amazonlinux/2023",
+        "images:archlinux", "images:archlinux/cloud", "images:archlinux/current", "images:archlinux/current/cloud", "images:busybox/1.38.0",
+        "images:cachyos", "images:cachyos/cloud", "images:cachyos/current", "images:cachyos/current/cloud", "images:centos/10-Stream", "images:centos/10-Stream/cloud", "images:centos/9-Stream", "images:centos/9-Stream/cloud",
+        "images:debian/12", "images:debian/12/cloud", "images:debian/13", "images:debian/13/cloud", "images:debian/14", "images:debian/14/cloud",
+        "images:debian/bookworm", "images:debian/bookworm/cloud", "images:debian/forky", "images:debian/forky/cloud", "images:debian/trixie", "images:debian/trixie/cloud",
+        "images:devuan/daedalus", "images:devuan/daedalus/cloud", "images:devuan/excalibur", "images:fedora/43", "images:fedora/43/cloud", "images:fedora/44", "images:fedora/44/cloud", "images:fedora/45", "images:fedora/45/cloud",
+        "images:gentoo/current/openrc", "images:gentoo/current/systemd", "images:gentoo/openrc", "images:gentoo/systemd", "images:kali", "images:kali/cloud", "images:kali/current", "images:kali/current/cloud",
+        "images:mint/vanessa", "images:mint/vanessa/cloud", "images:mint/vera", "images:mint/vera/cloud", "images:mint/victoria", "images:mint/victoria/cloud", "images:mint/virginia", "images:mint/virginia/cloud",
+        "images:mint/wilma", "images:mint/wilma/cloud", "images:mint/xia", "images:mint/xia/cloud", "images:mint/zara", "images:mint/zara/cloud", "images:mint/zena", "images:mint/zena/cloud",
+        "images:nixos/26.05", "images:nixos/26.11", "images:nixos/unstable", "images:openeuler/24.03", "images:openeuler/24.03/cloud",
+        "images:opensuse/16.0", "images:opensuse/16.0/cloud", "images:opensuse/16.1", "images:opensuse/16.1/cloud", "images:opensuse/tumbleweed", "images:opensuse/tumbleweed/cloud",
+        "images:openwrt/25.12", "images:openwrt/snapshot", "images:oracle/10", "images:oracle/10/cloud", "images:oracle/8", "images:oracle/8/cloud", "images:oracle/9", "images:oracle/9/cloud",
+        "images:plamo/8.x", "images:plamo/9.x", "images:rockylinux/10", "images:rockylinux/10/cloud", "images:rockylinux/8", "images:rockylinux/8/cloud", "images:rockylinux/9", "images:rockylinux/9/cloud",
+        "images:slackware", "images:slackware/15.0", "images:slackware/current", "images:ubuntu/22.04", "images:ubuntu/22.04/cloud", "images:ubuntu/24.04", "images:ubuntu/24.04/cloud",
+        "images:ubuntu/26.04", "images:ubuntu/26.04/cloud", "images:ubuntu/26.10", "images:ubuntu/26.10/cloud", "images:ubuntu/jammy", "images:ubuntu/jammy/cloud", "images:ubuntu/noble", "images:ubuntu/noble/cloud",
+        "images:ubuntu/resolute", "images:ubuntu/resolute/cloud", "images:ubuntu/stonking", "images:ubuntu/stonking/cloud", "images:voidlinux", "images:voidlinux/current", "images:voidlinux/current/musl", "images:voidlinux/musl"
+    ]
+    readonly property bool kapsuleNameValid: /^[a-z][a-z0-9-]*$/.test(nameField.text)
     property bool isCreating: false
     property var errorDialog
     required property var mainPage
@@ -26,11 +65,25 @@ Kirigami.Dialog {
 
     // Indicates whether any advanced option is currently set,
     // so the user doesn't forget hidden changes.
-    readonly property bool advancedModified: argsField.text.trim().length > 0 || createDialog.customHomePath.length > 0 || volumesModel.count > 0
+    readonly property bool advancedModified: initCheckbox.checked || nvidiaCheckbox.checked || argsField.text.trim().length > 0 || createDialog.customHomePath.length > 0 || volumesModel.count > 0
+    readonly property var modifiedKapsuleOptions: {
+        const modified = [];
+        for (const section of schemaSections) {
+            for (const option of (section.options || [])) {
+                if (JSON.stringify(optionValues[option.key]) !== JSON.stringify(option.default))
+                    modified.push(option.title);
+            }
+        }
+        return modified;
+    }
 
     readonly property string advancedOptionsSummary: {
         const parts = [];
 
+        if (initCheckbox.checked)
+            parts.push(i18nc("Short name of advanced option", "systemd"));
+        if (nvidiaCheckbox.checked)
+            parts.push(i18nc("Short name of advanced option", "NVIDIA GPU"));
         if (argsField.text.trim().length > 0) {
             parts.push(i18nc("Short name of advanced option", "arguments"));
         }
@@ -54,7 +107,46 @@ Kirigami.Dialog {
     property bool selectedImageIsCustom: false
     property string imageSearchQuery: ""
     property string pendingContainerName: ""
+    property string pendingBackend: ""
     property string customHomePath: ""
+
+    Connections {
+        target: kapsuleManager
+        function onDataChanged() {
+            if (createDialog.backend === "kapsule" && kapsuleManager.schema !== createDialog.loadedSchema) {
+                createDialog.schemaLoaded = false;
+                createDialog.readSchema();
+            } else if (createDialog.backend === "kapsule" && !createDialog.schemaLoaded) {
+                createDialog.readSchema();
+            }
+        }
+        function onOperationFinished(name, action, success, error) {
+            if (action === "create" && name === createDialog.pendingContainerName && createDialog.pendingBackend === "kapsule") {
+                if (success) {
+                    nameField.text = "";
+                    createDialog.kapsuleImage = "images:archlinux";
+                    createDialog.applyDefaults();
+                    createDialog.kapsuleAdvancedOpen = false;
+                    createDialog.validationError = "";
+                }
+                createDialog.isCreating = false;
+                createDialog.pendingContainerName = "";
+                createDialog.pendingBackend = "";
+            }
+        }
+    }
+
+    FolderDialog {
+        id: mountDirectoryDialog
+        property string optionKey: ""
+        title: i18n("Select a directory to mount")
+        onAccepted: {
+            var path = distroBoxManager.resolveHostPath(decodeURIComponent(selectedFolder.toString().replace(/^file:\/\//, "")));
+            var current = createDialog.optionValues[optionKey] || [];
+            if (current.indexOf(path) === -1)
+                createDialog.setOption(optionKey, current.concat([path]));
+        }
+    }
 
     ListModel {
         id: volumesModel
@@ -97,16 +189,22 @@ Kirigami.Dialog {
 
     customFooterActions: [
         Kirigami.Action {
+            icon.name: "go-previous"
+            text: i18n("Back")
+            visible: createDialog.selectingImage
+            onTriggered: createDialog.selectingImage = false
+        },
+        Kirigami.Action {
             icon.name: createDialog.isCreating ? "view-refresh" : "dialog-ok"
             text: createDialog.isCreating ? i18n("Creating…") : i18n("Create")
             visible: !createDialog.selectingImage
-            enabled: !createDialog.isCreating
-            onTriggered: createDialog.startCreation()
+            enabled: !createDialog.isCreating && createDialog.availableBackends.includes(createDialog.backend) && (createDialog.backend !== "kapsule" || createDialog.schemaLoaded)
+            onTriggered: createDialog.backend === "kapsule" ? createDialog.createKapsule() : createDialog.startCreation()
         },
         Kirigami.Action {
             icon.name: "document-open"
             text: i18n("Assemble")
-            visible: !createDialog.selectingImage
+            visible: !createDialog.selectingImage && createDialog.backend === "distrobox"
             enabled: !createDialog.isCreating
             onTriggered: {
                 if (creationMonitorTimer.running) {
@@ -133,6 +231,117 @@ Kirigami.Dialog {
             }
         }
     ]
+
+    function loadSchema() {
+        if (schemaLoaded && loadedSchema === kapsuleManager.schema)
+            return;
+        schemaLoaded = false;
+        readSchema();
+        if (!schemaLoaded)
+            kapsuleManager.refresh();
+    }
+
+    function readSchema() {
+        var raw = kapsuleManager.schema;
+        if (!raw) {
+            if (kapsuleManager.schemaError)
+                validationError = i18n("Could not read the container options from the Kapsule daemon: %1", kapsuleManager.schemaError);
+            return;
+        }
+        try {
+            var parsed = JSON.parse(raw);
+            schemaSections = parsed.sections || [];
+            applyDefaults();
+            loadedSchema = raw;
+            schemaLoaded = true;
+            validationError = "";
+        } catch (error) {
+            validationError = i18n("The Kapsule daemon returned options that could not be read.");
+        }
+    }
+
+    function applyDefaults() {
+        var defaults = ({});
+        for (var s = 0; s < schemaSections.length; ++s) {
+            var options = schemaSections[s].options || [];
+            for (var o = 0; o < options.length; ++o) {
+                defaults[options[o].key] = options[o].default;
+            }
+        }
+        createDialog.optionValues = defaults;
+    }
+
+    function setOption(key, value) {
+        var updated = Object.assign({}, createDialog.optionValues);
+        updated[key] = value;
+        createDialog.optionValues = updated;
+    }
+
+    function optionEnabled(option) {
+        if (!option.requires) {
+            return true;
+        }
+        for (var key in option.requires) {
+            if (createDialog.optionValues[key] !== option.requires[key]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function removeMount(key, path) {
+        var current = createDialog.optionValues[key] || [];
+        var index = current.indexOf(path);
+        if (index === -1) {
+            return;
+        }
+        var updated = current.slice();
+        updated.splice(index, 1);
+        createDialog.setOption(key, updated);
+    }
+
+    function createKapsule() {
+        var name = nameField.text;
+        if (!kapsuleNameValid) {
+            validationError = i18n("Use lowercase letters, digits and dashes, starting with a letter.");
+            return;
+        }
+        if (kapsuleManager.containerExists(name)) {
+            validationError = i18n("A Kapsule container with this name already exists.");
+            return;
+        }
+        if (!kapsuleImage.trim()) {
+            validationError = i18n("Choose an image for the container.");
+            return;
+        }
+        validationError = "";
+        pendingContainerName = name;
+        pendingBackend = "kapsule";
+        isCreating = true;
+        mainPage.setContainerPending("kapsule:" + name, true);
+        var options = Object.assign({}, optionValues);
+        for (var s = 0; s < schemaSections.length; ++s) {
+            var sectionOptions = schemaSections[s].options || [];
+            for (var i = 0; i < sectionOptions.length; ++i) {
+                var option = sectionOptions[i];
+                if (!optionEnabled(option))
+                    delete options[option.key];
+            }
+        }
+        kapsuleManager.createContainer(name, kapsuleImage.trim(), options);
+        close();
+    }
+
+    onBackendChanged: {
+        validationError = "";
+        if (backend === "kapsule")
+            loadSchema();
+    }
+
+    onOpened: {
+        if (backend === "kapsule")
+            loadSchema();
+    }
 
     function finalizeCreation() {
         if (creationMonitorTimer.running) {
@@ -173,60 +382,32 @@ Kirigami.Dialog {
 
     function updateFilteredImages(query) {
         imageSearchQuery = query || "";
-
-        if (!availableImages || availableImages.length === 0) {
-            filteredImages = [];
-            if (!selectedImageIsCustom) {
-                selectedImageFull = "";
-                selectedImageDisplay = "";
-            }
-        } else {
-            var trimmed = imageSearchQuery.trim().toLowerCase();
-            if (trimmed.length === 0) {
-                filteredImages = availableImages.slice();
-            } else {
-                filteredImages = availableImages.filter(function (image) {
-                    return image.display.toLowerCase().includes(trimmed) || image.full.toLowerCase().includes(trimmed);
-                });
-                
-                // If no matches found and user typed something, add custom image option
-                if (filteredImages.length === 0 && imageSearchQuery.trim().length > 0) {
-                    filteredImages = [{
-                        display: i18n("Use custom image: %1", imageSearchQuery.trim()),
-                        full: imageSearchQuery.trim(),
-                        isCustom: true
-                    }];
-                }
-            }
-
-            if (filteredImages.length > 0) {
-                // Check if current selection exists in filtered results
-                var match = filteredImages.find(function (image) {
-                    return image.full === selectedImageFull;
-                });
-
-                if (match) {
-                    selectedImageDisplay = match.display;
-                } else if (!selectedImageIsCustom) {
-                    // Only change selection if it's not a custom image
-                    selectedImageFull = filteredImages[0].full;
-                    selectedImageDisplay = filteredImages[0].display;
-                }
-                // If it's a custom image, keep the current selection even if not in list
-            } else {
-                if (!selectedImageIsCustom) {
-                    selectedImageFull = "";
-                    selectedImageDisplay = "";
-                }
-            }
-        }
-
+        var trimmed = imageSearchQuery.trim();
+        var lowered = trimmed.toLowerCase();
+        var images = backend === "kapsule"
+            ? presetImages.map(function (image) { return { display: image, full: image }; })
+            : (availableImages || []);
+        filteredImages = images.filter(function (image) {
+            return image.display.toLowerCase().includes(lowered) || image.full.toLowerCase().includes(lowered);
+        });
+        if (trimmed.length > 0)
+            filteredImages = [{ display: i18n("Use custom image: %1", trimmed), full: trimmed, isCustom: true }].concat(filteredImages);
         if (typeof imageListView !== "undefined" && imageListView) {
-            var targetIndex = filteredImages.findIndex(function (image) {
-                return image.full === selectedImageFull;
-            });
-            imageListView.currentIndex = targetIndex;
+            const selected = backend === "kapsule" ? kapsuleImage : selectedImageFull;
+            imageListView.currentIndex = filteredImages.findIndex(function (image) { return image.full === selected && !image.isCustom; });
         }
+    }
+
+    function selectImage(image) {
+        if (backend === "kapsule") {
+            kapsuleImage = image.full;
+        } else {
+            selectedImageFull = image.full;
+            selectedImageDisplay = image.isCustom ? image.full : image.display;
+            selectedImageIsCustom = image.isCustom || false;
+        }
+        selectingImage = false;
+        imageSearchField.text = "";
     }
 
     function getFullArgs() {
@@ -288,7 +469,7 @@ Kirigami.Dialog {
                     containers = [];
                 }
                 if (mainPage) {
-                    mainPage.containersList = containers;
+                    mainPage.refreshRequested();
                 }
                 createDialog.selectingImage = false;
 
@@ -342,7 +523,7 @@ Kirigami.Dialog {
                 containers = [];
             }
             if (mainPage) {
-                mainPage.containersList = containers;
+                mainPage.refreshRequested();
             }
 
             var containerFound = false;
@@ -361,6 +542,10 @@ Kirigami.Dialog {
     }
 
     onRejected: {
+        if (createDialog.isCreating && createDialog.pendingBackend === "kapsule") {
+            createDialog.close();
+            return;
+        }
         if (creationMonitorTimer.running) {
             creationMonitorTimer.stop();
         }
@@ -374,6 +559,10 @@ Kirigami.Dialog {
     Component.onCompleted: {
         var images = JSON.parse(distroBoxManager.listAvailableImages());
         availableImages = images;
+        if (images.length > 0 && !selectedImageFull) {
+            selectedImageFull = images[0].full;
+            selectedImageDisplay = images[0].display;
+        }
         updateFilteredImages(imageSearchField ? imageSearchField.text : "");
     }
 
@@ -427,12 +616,39 @@ Kirigami.Dialog {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
 
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                type: Kirigami.MessageType.Error
+                visible: createDialog.validationError.length > 0
+                text: createDialog.validationError
+            }
+
             Kirigami.FormLayout {
+                objectName: "createForm"
                 Layout.fillWidth: true
                 enabled: !createDialog.isCreating
 
+                RowLayout {
+                    objectName: "backendSelector"
+                    Kirigami.FormData.label: i18n("Backend")
+                    visible: createDialog.availableBackends.includes("distrobox") && createDialog.availableBackends.includes("kapsule")
+                    Controls.RadioButton {
+                        text: i18n("Distrobox")
+                        enabled: createDialog.availableBackends.includes("distrobox")
+                        checked: createDialog.backend === "distrobox"
+                        onClicked: createDialog.backend = "distrobox"
+                    }
+                    Controls.RadioButton {
+                        text: i18n("Kapsule")
+                        enabled: createDialog.availableBackends.includes("kapsule")
+                        checked: createDialog.backend === "kapsule"
+                        onClicked: createDialog.backend = "kapsule"
+                    }
+                }
+
                 Controls.TextField {
                     id: nameField
+                    objectName: "containerNameField"
                     Kirigami.FormData.label: i18n("Name")
                     placeholderText: i18n("Fedora")
                     Layout.fillWidth: true
@@ -454,9 +670,10 @@ Kirigami.Dialog {
 
                     Controls.Button {
                         id: imageSelectButton
+                        objectName: "distroboxImageButton"
                         Layout.fillWidth: true
                         icon.name: "view-list-icons"
-                        text: createDialog.selectedImageDisplay || i18n("Select container image…")
+                        text: (createDialog.backend === "kapsule" ? createDialog.kapsuleImage : createDialog.selectedImageDisplay) || i18n("Select container image…")
                         enabled: !createDialog.isCreating
                         onClicked: {
                             createDialog.selectingImage = true;
@@ -470,7 +687,7 @@ Kirigami.Dialog {
 
                     Controls.Label {
                         Layout.fillWidth: true
-                        visible: createDialog.selectedImageFull.length > 0 && (createDialog.selectedImageFull !== createDialog.selectedImageDisplay || createDialog.selectedImageIsCustom)
+                        visible: createDialog.backend === "distrobox" && createDialog.selectedImageFull.length > 0 && (createDialog.selectedImageFull !== createDialog.selectedImageDisplay || createDialog.selectedImageIsCustom)
                         text: createDialog.selectedImageIsCustom ? i18n("Custom image: %1", createDialog.selectedImageFull) : createDialog.selectedImageFull
                         wrapMode: Text.Wrap
                         color: createDialog.selectedImageIsCustom ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
@@ -478,29 +695,17 @@ Kirigami.Dialog {
                     }
                 }
 
-                Controls.CheckBox {
-                    id: initCheckbox
-                    Kirigami.FormData.label: i18n("Additional Options")
-                    text: i18n("Enable systemd init support")
-                    checked: false
-                    enabled: !createDialog.isCreating
-                }
-
-                Controls.CheckBox {
-                    id: nvidiaCheckbox
-                    text: i18n("Enable NVIDIA GPU support")
-                    checked: false
-                    enabled: !createDialog.isCreating
-                }
-
                 Kirigami.Separator {
+                    objectName: "formHeaderSeparator"
                     Layout.fillWidth: true
                     Layout.topMargin: Kirigami.Units.smallSpacing
                     Layout.bottomMargin: Kirigami.Units.smallSpacing
                 }
 
                 Controls.Button {
+                    objectName: "distroboxAdvancedButton"
                     Layout.fillWidth: true
+                    visible: createDialog.backend === "distrobox"
                     icon.name: createDialog.advancedOpen ? "arrow-down" : "arrow-right"
                     text: createDialog.advancedOpen ? i18n("Hide advanced options") : i18n("Show advanced options")
                     enabled: !createDialog.isCreating
@@ -514,7 +719,7 @@ Kirigami.Dialog {
                 Controls.Label {
                     Kirigami.FormData.label: ""
                     Layout.fillWidth: true
-                    visible: createDialog.advancedModified || createDialog.advancedOpen
+                    visible: createDialog.backend === "distrobox" && (createDialog.advancedModified || createDialog.advancedOpen)
                     wrapMode: Text.Wrap
                     color: createDialog.advancedModified ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
                     font.pointSize: Kirigami.Theme.smallFont.pointSize
@@ -524,14 +729,73 @@ Kirigami.Dialog {
                 // Advanced section content
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: createDialog.advancedOpen
+                    visible: createDialog.backend === "distrobox" && createDialog.advancedOpen
                     spacing: Kirigami.Units.largeSpacing
 
-                    Controls.TextField {
-                        id: argsField
-                        Kirigami.FormData.label: i18n("Arguments")
-                        placeholderText: i18n("Additional arguments (optional)")
+                    Controls.Label {
+                        text: i18n("Container Integration")
+                        font.bold: true
+                    }
+                    ColumnLayout {
                         Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+                        Controls.CheckBox {
+                            id: initCheckbox
+                            objectName: "distroboxSystemdOption"
+                            Layout.fillWidth: true
+                            text: i18n("Enable systemd init support")
+                            enabled: !createDialog.isCreating
+                        }
+                        Controls.Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
+                            text: i18n("Use systemd as the container's init system")
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.7
+                        }
+                    }
+                    Controls.Label {
+                        text: i18n("GPU")
+                        font.bold: true
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+                        Controls.CheckBox {
+                            id: nvidiaCheckbox
+                            objectName: "distroboxNvidiaOption"
+                            Layout.fillWidth: true
+                            text: i18n("Enable NVIDIA GPU support")
+                            enabled: !createDialog.isCreating
+                        }
+                        Controls.Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
+                            text: i18n("Enable NVIDIA GPU access inside the container")
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.7
+                        }
+                    }
+
+                    Controls.Label {
+                        text: i18n("Additional Configuration")
+                        font.bold: true
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+                        Controls.TextField {
+                            id: argsField
+                            placeholderText: i18n("Additional arguments (optional)")
+                            Layout.fillWidth: true
+                        }
+                        Controls.Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
+                            text: i18n("Pass additional arguments to the container creation command")
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.7
+                        }
                     }
 
                     ColumnLayout {
@@ -606,6 +870,8 @@ Kirigami.Dialog {
 
                                         Controls.Button {
                                             icon.name: "edit-delete-remove"
+                                            text: i18n("Remove volume")
+                                            display: Controls.AbstractButton.IconOnly
                                             flat: true
                                             enabled: !createDialog.isCreating
                                             onClicked: volumesModel.remove(index)
@@ -636,11 +902,216 @@ Kirigami.Dialog {
                         }
                     }
                 }
+
+            Controls.Button {
+                visible: createDialog.backend === "kapsule" && !createDialog.schemaLoaded && createDialog.validationError.length > 0
+                text: i18n("Retry")
+                onClicked: {
+                    createDialog.validationError = "";
+                    kapsuleManager.refresh();
+                }
+            }
+
+            Controls.Label {
+                visible: createDialog.backend === "kapsule" && !createDialog.schemaLoaded && createDialog.validationError.length === 0
+                Layout.fillWidth: true
+                text: i18n("Loading Kapsule options…")
+                wrapMode: Text.Wrap
+            }
+
+            Controls.Button {
+                objectName: "kapsuleAdvancedButton"
+                visible: createDialog.backend === "kapsule"
+                enabled: createDialog.schemaLoaded
+                Layout.fillWidth: true
+                icon.name: createDialog.kapsuleAdvancedOpen ? "arrow-down" : "arrow-right"
+                text: createDialog.kapsuleAdvancedOpen ? i18n("Hide advanced options") : i18n("Show advanced options")
+                onClicked: createDialog.kapsuleAdvancedOpen = !createDialog.kapsuleAdvancedOpen
+            }
+
+            Controls.Label {
+                objectName: "kapsuleAdvancedSummary"
+                Layout.fillWidth: true
+                visible: createDialog.backend === "kapsule" && (createDialog.modifiedKapsuleOptions.length > 0 || createDialog.kapsuleAdvancedOpen)
+                wrapMode: Text.Wrap
+                color: createDialog.modifiedKapsuleOptions.length > 0 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
+                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                text: createDialog.modifiedKapsuleOptions.length > 0
+                    ? i18n("Modified advanced options: %1", createDialog.modifiedKapsuleOptions.join(i18nc("Separator between modified advanced options", ", ")))
+                    : i18n("No advanced options set")
+            }
+
+            ColumnLayout {
+                visible: createDialog.backend === "kapsule" && createDialog.kapsuleAdvancedOpen
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.largeSpacing
+        Repeater {
+            model: createDialog.schemaSections
+
+            delegate: ColumnLayout {
+                id: sectionLayout
+                Layout.fillWidth: true
+                required property var modelData
+
+                Controls.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: sectionLayout.modelData.title
+                    font.bold: true
+                }
+
+                Repeater {
+                    model: sectionLayout.modelData.options
+
+                    delegate: Controls.Control {
+                        id: optionWrapper
+                        required property var modelData
+                        Layout.fillWidth: true
+                        contentItem: ColumnLayout {
+                            id: optionLayout
+                            spacing: Kirigami.Units.smallSpacing
+
+                            Controls.CheckBox {
+                                id: toggle
+                                Layout.fillWidth: true
+                                text: optionWrapper.modelData.title
+                                visible: optionWrapper.modelData.type === "boolean"
+                                enabled: createDialog.optionEnabled(optionWrapper.modelData)
+                                checked: createDialog.optionValues[optionWrapper.modelData.key] === true
+                                onToggled: createDialog.setOption(optionWrapper.modelData.key, checked)
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Kirigami.Units.smallSpacing
+                                visible: optionWrapper.modelData.type === "array" && optionWrapper.modelData.key !== "custom_mounts"
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+
+                                    Controls.Label {
+                                        Layout.fillWidth: true
+                                        text: optionWrapper.modelData.title
+                                    }
+
+                                    Controls.Button {
+                                        text: i18n("Add…")
+                                        enabled: createDialog.optionEnabled(optionWrapper.modelData)
+                                        onClicked: {
+                                            mountDirectoryDialog.optionKey = optionWrapper.modelData.key;
+                                            mountDirectoryDialog.open();
+                                        }
+                                    }
+                                }
+
+                                Repeater {
+                                    model: createDialog.optionValues[optionWrapper.modelData.key] || []
+
+                                    delegate: RowLayout {
+                                        Layout.fillWidth: true
+                                        required property string modelData
+
+                                        Controls.Label {
+                                            Layout.fillWidth: true
+                                            elide: Text.ElideMiddle
+                                            text: parent.modelData
+                                        }
+
+                                        Controls.Button {
+                                            icon.name: "list-remove"
+                                            text: i18n("Remove")
+                                            onClicked: createDialog.removeMount(optionWrapper.modelData.key, parent.modelData)
+                                        }
+                                    }
+                                }
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Kirigami.Units.smallSpacing / 2
+                                visible: optionWrapper.modelData.type === "array" && optionWrapper.modelData.key === "custom_mounts"
+
+                                Repeater {
+                                    model: createDialog.optionValues[optionWrapper.modelData.key] || []
+
+                                    delegate: Controls.ItemDelegate {
+                                        id: kapsuleVolume
+                                        required property string modelData
+                                        Layout.fillWidth: true
+                                        contentItem: RowLayout {
+                                            spacing: Kirigami.Units.smallSpacing
+                                            Kirigami.Icon {
+                                                source: "folder"
+                                                Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                                                Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                                            }
+                                            Controls.Label {
+                                                Layout.fillWidth: true
+                                                text: kapsuleVolume.modelData
+                                                elide: Text.ElideMiddle
+                                            }
+                                            Controls.Button {
+                                                icon.name: "edit-delete-remove"
+                                                text: i18n("Remove volume")
+                                                display: Controls.AbstractButton.IconOnly
+                                                flat: true
+                                                enabled: !createDialog.isCreating && createDialog.optionEnabled(optionWrapper.modelData)
+                                                onClicked: createDialog.removeMount(optionWrapper.modelData.key, kapsuleVolume.modelData)
+                                                Controls.ToolTip.visible: hovered
+                                                Controls.ToolTip.text: i18n("Remove volume")
+                                                Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+                                            }
+                                        }
+                                    }
+                                }
+                                Controls.Button {
+                                    Layout.fillWidth: true
+                                    icon.name: "list-add"
+                                    text: i18n("Add Volume")
+                                    enabled: !createDialog.isCreating && createDialog.optionEnabled(optionWrapper.modelData)
+                                    onClicked: {
+                                        mountDirectoryDialog.optionKey = optionWrapper.modelData.key;
+                                        mountDirectoryDialog.open();
+                                    }
+                                }
+                                Controls.Label {
+                                    Layout.fillWidth: true
+                                    visible: (createDialog.optionValues[optionWrapper.modelData.key] || []).length === 0
+                                    text: i18n("Mount additional directories inside the container")
+                                    wrapMode: Text.Wrap
+                                    color: Kirigami.Theme.disabledTextColor
+                                    font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                }
+                            }
+
+                            Controls.TextField {
+                                Layout.fillWidth: true
+                                placeholderText: optionWrapper.modelData.title
+                                visible: optionWrapper.modelData.type !== "boolean" && optionWrapper.modelData.type !== "array"
+                                enabled: createDialog.optionEnabled(optionWrapper.modelData)
+                                text: createDialog.optionValues[optionWrapper.modelData.key] || ""
+                                onTextEdited: createDialog.setOption(optionWrapper.modelData.key, text)
+                            }
+
+                            Controls.Label {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                visible: optionWrapper.modelData.key !== "custom_mounts"
+                                text: optionWrapper.modelData.description
+                                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                opacity: 0.7
+                            }
+                        }
+                    }
+                }
+            }
+        }
+            }
             }
 
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
-                visible: true
+                visible: createDialog.backend === "distrobox"
                 type: Kirigami.MessageType.Information
                 text: i18n("Use Assemble to pick a distrobox.ini manifest. Kontainer will run \"distrobox assemble create --file <manifest>\" to build every container listed there.")
             }
@@ -652,6 +1123,7 @@ Kirigami.Dialog {
             }
 
             ColumnLayout {
+                visible: createDialog.backend === "distrobox"
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
 
@@ -678,8 +1150,23 @@ Kirigami.Dialog {
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
+            Kirigami.InlineMessage {
+                objectName: "imageCatalogDescription"
+                Layout.fillWidth: true
+                visible: true
+                type: Kirigami.MessageType.Information
+                text: createDialog.backend === "kapsule"
+                    ? i18n("Browse the <a href=\"https://images.linuxcontainers.org/\">full image catalog</a>, or enter a custom image.")
+                    : i18n("This list shows images reported as compatible by Distrobox. You can also enter a custom image.")
+                onLinkActivated: function(link) {
+                    if (link === "https://images.linuxcontainers.org/")
+                        Qt.openUrlExternally(link);
+                }
+            }
+
             Kirigami.SearchField {
                 id: imageSearchField
+                objectName: "imageSearchField"
                 Layout.fillWidth: true
                 enabled: !createDialog.isCreating
                 placeholderText: i18n("Search or type a custom image…")
@@ -688,6 +1175,7 @@ Kirigami.Dialog {
 
             ListView {
                 id: imageListView
+                objectName: "imageSelectionList"
                 Layout.fillWidth: true
                 Layout.minimumHeight: Kirigami.Units.gridUnit * 8
                 Layout.preferredHeight: Math.min(contentHeight, Kirigami.Units.gridUnit * 14)
@@ -703,22 +1191,9 @@ Kirigami.Dialog {
 
                     width: ListView.view.width
                     checkable: true
-                    checked: createDialog.selectedImageFull === modelData.full
+                    checked: !modelData.isCustom && (createDialog.backend === "kapsule" ? createDialog.kapsuleImage : createDialog.selectedImageFull) === modelData.full
                     onClicked: {
-                        createDialog.selectedImageFull = modelData.full;
-                        createDialog.selectedImageDisplay = modelData.display;
-                        createDialog.selectedImageIsCustom = modelData.isCustom || false;
-                        imageListView.currentIndex = index;
-                        createDialog.selectingImage = false;
-                        if (imageSearchField && imageSearchField.text.length > 0) {
-                            Qt.callLater(function () {
-                                imageSearchField.text = "";
-                            });
-                        } else {
-                            Qt.callLater(function () {
-                                updateFilteredImages("");
-                            });
-                        }
+                        createDialog.selectImage(modelData);
                     }
 
                     contentItem: RowLayout {
@@ -762,6 +1237,7 @@ Kirigami.Dialog {
                 visible: createDialog.filteredImages.length === 0 && imageSearchField.text.trim().length === 0
                 text: i18n("Type to search for images")
             }
+
         }
     }
 }

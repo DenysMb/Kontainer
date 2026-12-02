@@ -13,7 +13,7 @@
 
 ## About
 
-Kontainer is a native KDE application that provides a user-friendly graphical interface for managing Distrobox containers. Built specifically for the KDE Plasma desktop environment, it integrates seamlessly with your workflow and makes container management simple and intuitive.
+Kontainer is a native KDE application that provides a user-friendly graphical interface for managing Distrobox and Kapsule containers. Built specifically for the KDE Plasma desktop environment, it integrates seamlessly with your workflow and makes container management simple and intuitive.
 
 ### Features
 
@@ -25,6 +25,7 @@ Kontainer is a native KDE application that provides a user-friendly graphical in
 - **Assemble support** - Import container configurations from distrobox.ini manifest files
 - **Native KDE integration** - Built with Qt/QML and Kirigami for seamless Plasma desktop experience
 - **Visual clarity** - Color-coded container listing based on distribution with optional container icons
+- **Kapsule support** - List, create, start, stop, remove and enter Kapsule containers (Incus-based, used by KDE Linux). Options come from the Kapsule daemon itself, so new daemon options appear automatically
 
 ## Installation
 
@@ -45,10 +46,20 @@ For build instructions, see [BUILD.md](BUILD.md).
 
 ## Requirements
 
-The following are required even for the Flatpak version:
+At least one container backend must be available; Kontainer shows both when both are installed.
+
+**Distrobox backend**
 - Distrobox
 - Podman or Docker
+
+**Kapsule backend**
+- A running `kapsule-daemon` (`systemctl status kapsule-daemon`)
+- The `kapsule` command-line tool on the host
+
+**Always required**
 - A terminal emulator
+
+Both backends are detected at runtime. Run as a Flatpak, Kontainer reaches the Kapsule daemon through the host session bus, which the manifest allows with `--system-talk-name=org.kde.kapsule`.
 
 ## Screenshots
 
