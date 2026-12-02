@@ -15,6 +15,13 @@ Kirigami.AbstractCard {
     property bool showContainerStatus: false
     property bool isPending: false
     property var stats: null
+    property var supportedActions: []
+
+    readonly property string backendLabel: card.container.backend === "kapsule" ? i18n("Kapsule") : i18n("Distrobox")
+
+    function supports(action) {
+        return card.supportedActions.indexOf(action) !== -1;
+    }
 
     signal installPackageRequested(string containerName, string containerImage)
     signal manageApplicationsRequested(string containerName)
@@ -58,16 +65,27 @@ Kirigami.AbstractCard {
                         font.bold: true
                     }
 
-                    Controls.Label {
-                        text: card.container.image || ""
-                        elide: Text.ElideRight
+                    RowLayout {
                         Layout.fillWidth: true
-                        font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        opacity: 0.7
+                        spacing: Kirigami.Units.smallSpacing
+
+                        Controls.Label {
+                            text: card.container.image || ""
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.7
+                        }
+
+                        Controls.Label {
+                            text: card.backendLabel
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.6
+                        }
                     }
 
                     Row {
-                        visible: card.showContainerStatus
+                        visible: card.showContainerStatus && card.supports("stats")
                         Layout.fillWidth: true
                         spacing: 0
 
@@ -103,9 +121,12 @@ Kirigami.AbstractCard {
                 }
 
                 ContainerActionsToolbar {
+                    backendId: card.container.backend || ""
                     containerName: card.container.name || ""
                     containerImage: card.container.image || ""
                     containerStatus: card.container.status || ""
+                    containerState: card.container.state || "unknown"
+                    supportedActions: card.supportedActions
                     isPending: card.isPending
                     onInstallPackageRequested: function(containerName, containerImage) {
                         card.installPackageRequested(containerName, containerImage)

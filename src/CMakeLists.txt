@@ -12,10 +12,19 @@ ecm_add_qml_module(kontainer
 target_sources(kontainer
     PRIVATE
     main.cpp
+    core/containers/containeractions.h
+    core/containers/containerbackend.h
+    core/containers/containerentry.h
+    core/containers/containerhub.cpp
+    core/containers/containerhub.h
     core/distroboxmanager.cpp
     core/distroboxmanager.h
     core/distroboxcli.cpp
     core/distroboxcli.h
+    core/kapsule/kapsuledbusclient.cpp
+    core/kapsule/kapsuledbusclient.h
+    core/kapsule/kapsulemanager.cpp
+    core/kapsule/kapsulemanager.h
     core/packageinstallcommand.cpp
     core/packageinstallcommand.h
     core/terminallauncher.cpp
@@ -45,6 +54,9 @@ ecm_target_qml_sources(kontainer
     qml/ApplicationsWindow.qml
     qml/BinariesWindow.qml
     qml/DistroboxCreateDialog.qml
+    qml/KapsuleCreateDialog.qml
+    qml/KapsuleImagesDialog.qml
+    qml/KapsuleConfigDialog.qml
     qml/DistroboxCloneDialog.qml
     qml/DistroboxRemoveDialog.qml
     qml/DistroboxShortcutDialog.qml
@@ -59,6 +71,7 @@ target_link_libraries(kontainer
     Qt6::Gui
     Qt6::QuickControls2
     Qt6::Widgets
+    Qt6::DBus
     KF6::I18n
     KF6::CoreAddons
     KF6::IconThemes

@@ -4,7 +4,9 @@
     SPDX-FileCopyrightText: 2025 Thomas Duckworth <tduck@filotimoproject.org>
 */
 
+#include "containers/containerhub.h"
 #include "distroboxmanager.h"
+#include "kapsule/kapsulemanager.h"
 #include "version-kontainer.h"
 #include <KAboutData>
 #include <KIconTheme>
@@ -59,6 +61,16 @@ int main(int argc, char *argv[])
     // Create and register the DistroboxManager instance
     DistroboxManager *distroBoxManager = new DistroboxManager(&engine);
     engine.rootContext()->setContextProperty(u"distroBoxManager"_s, distroBoxManager);
+
+    // Create and register the KapsuleManager instance
+    KapsuleManager *kapsuleManager = new KapsuleManager(&engine);
+    engine.rootContext()->setContextProperty(u"kapsuleManager"_s, kapsuleManager);
+
+    // Aggregate every backend behind one query surface for the UI
+    ContainerHub *containerHub = new ContainerHub(&engine);
+    containerHub->registerBackend(distroBoxManager);
+    containerHub->registerBackend(kapsuleManager);
+    engine.rootContext()->setContextProperty(u"containerHub"_s, containerHub);
 
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     engine.loadFromModule("io.github.DenysMb.Kontainer", "Main");

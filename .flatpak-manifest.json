@@ -10,6 +10,8 @@
     "--socket=wayland",
     "--device=dri",
     "--talk-name=org.freedesktop.Flatpak",
+    "--system-talk-name=org.kde.kapsule",
+    "--talk-name=org.freedesktop.PolicyKit1",
     "--filesystem=~/.local/bin:ro",
     "--filesystem=~/.local/share/applications:ro",
     "--filesystem=~/.local/share/icons/distrobox:ro",
