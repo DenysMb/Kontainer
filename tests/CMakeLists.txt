@@ -21,6 +21,15 @@ target_link_libraries(containertest
 
 add_test(NAME containertest COMMAND containertest)
 
+add_executable(terminallaunchertest
+    terminallaunchertest.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/terminallauncher.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/terminallauncher.h
+)
+target_include_directories(terminallaunchertest PRIVATE ${CMAKE_SOURCE_DIR}/src/core)
+target_link_libraries(terminallaunchertest PRIVATE Qt6::Core Qt6::Test KF6::CoreAddons KF6::ConfigCore KF6::Service)
+add_test(NAME terminallaunchertest COMMAND terminallaunchertest)
+
 find_program(QML_TEST_RUNNER qmltestrunner HINTS "${QT6_INSTALL_PREFIX}/libexec" /usr/lib/qt6/bin)
 if(QML_TEST_RUNNER)
     add_test(NAME create_dialog_geometry COMMAND ${QML_TEST_RUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tst_create_dialog_geometry.qml)
