@@ -15,7 +15,8 @@ TestCase {
     function i18np(singular, plural, count) { return (count === 1 ? singular : plural).replace("%1", count); }
 
     property QtObject distroBoxManager: QtObject {
-        function listAvailableImages() { return "[]"; }
+        property string imagesJson: "[]"
+        function listAvailableImages() { return imagesJson; }
         function getDistroColor(image) { return "#777777"; }
     }
     property QtObject kapsuleManager: QtObject {
@@ -59,6 +60,38 @@ TestCase {
         dialog.setOption("session_mode", true);
         dialog.setOption("custom_mounts", ["/fixture/volume"]);
         return dialog;
+    }
+
+    function test_imageCatalogFailureAndRetry() {
+        distroBoxManager.imagesJson = "[]";
+        const dialog = createTemporaryObject(dialogComponent, root);
+        dialog.open();
+        tryVerify(() => dialog.visible);
+        findChild(dialog, "distroboxImageButton").clicked();
+        const error = findChild(dialog, "imageCatalogError");
+        const retry = findChild(dialog, "imageCatalogRetry");
+        verify(error !== null && error.visible);
+        verify(retry !== null && retry.visible);
+        retry.clicked();
+        verify(error.visible);
+        verify(retry.visible);
+        dialog.updateFilteredImages("quay.io/fedora/fedora:44");
+        compare(dialog.filteredImages[0].full, "quay.io/fedora/fedora:44");
+        verify(dialog.filteredImages[0].isCustom);
+        dialog.selectImage(dialog.filteredImages[0]);
+        compare(dialog.selectedImageFull, "quay.io/fedora/fedora:44");
+        findChild(dialog, "distroboxImageButton").clicked();
+        dialog.availableBackends = ["distrobox", "kapsule"];
+        dialog.backend = "kapsule";
+        verify(!error.visible);
+        verify(!retry.visible);
+        dialog.backend = "distrobox";
+        distroBoxManager.imagesJson = '[{"display":"Fedora","full":"quay.io/fedora/fedora:44"}]';
+        retry.clicked();
+        compare(dialog.availableImages.length, 1);
+        verify(!error.visible);
+        verify(!retry.visible);
+        distroBoxManager.imagesJson = "[]";
     }
 
     function test_imageSelectorUsesBackendSuggestionsAndCustomInput() {

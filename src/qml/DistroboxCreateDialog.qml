@@ -380,6 +380,16 @@ Kirigami.Dialog {
         createDialog.close();
     }
 
+    function loadAvailableImages() {
+        const images = JSON.parse(distroBoxManager.listAvailableImages());
+        availableImages = images;
+        if (images.length > 0 && !selectedImageFull) {
+            selectedImageFull = images[0].full;
+            selectedImageDisplay = images[0].display;
+        }
+        updateFilteredImages(imageSearchField ? imageSearchField.text : "");
+    }
+
     function updateFilteredImages(query) {
         imageSearchQuery = query || "";
         var trimmed = imageSearchQuery.trim();
@@ -556,15 +566,7 @@ Kirigami.Dialog {
         createDialog.advancedOpen = false;
     }
 
-    Component.onCompleted: {
-        var images = JSON.parse(distroBoxManager.listAvailableImages());
-        availableImages = images;
-        if (images.length > 0 && !selectedImageFull) {
-            selectedImageFull = images[0].full;
-            selectedImageDisplay = images[0].display;
-        }
-        updateFilteredImages(imageSearchField ? imageSearchField.text : "");
-    }
+    Component.onCompleted: loadAvailableImages()
 
     ColumnLayout {
         spacing: Kirigami.Units.largeSpacing
@@ -1164,6 +1166,22 @@ Kirigami.Dialog {
                 }
             }
 
+            Kirigami.InlineMessage {
+                objectName: "imageCatalogError"
+                Layout.fillWidth: true
+                visible: createDialog.backend === "distrobox" && createDialog.availableImages.length === 0
+                type: Kirigami.MessageType.Warning
+                text: i18n("No compatible images were returned by Distrobox. Retry or enter a custom image below.")
+            }
+
+            Controls.Button {
+                objectName: "imageCatalogRetry"
+                visible: createDialog.backend === "distrobox" && createDialog.availableImages.length === 0
+                text: i18n("Retry")
+                icon.name: "view-refresh"
+                onClicked: createDialog.loadAvailableImages()
+            }
+
             Kirigami.SearchField {
                 id: imageSearchField
                 objectName: "imageSearchField"
@@ -1235,6 +1253,7 @@ Kirigami.Dialog {
             Kirigami.PlaceholderMessage {
                 Layout.fillWidth: true
                 visible: createDialog.filteredImages.length === 0 && imageSearchField.text.trim().length === 0
+                    && (createDialog.backend !== "distrobox" || createDialog.availableImages.length > 0)
                 text: i18n("Type to search for images")
             }
 
