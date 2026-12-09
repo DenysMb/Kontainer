@@ -27,7 +27,7 @@ std::optional<QString> forImage(const QString &image, const QString &packagePath
     if (imageLower.contains(QRegularExpression(u"opensuse|tumbleweed|leap"_s))) {
         return u"sudo zypper install %1"_s.arg(quotedPath);
     }
-    if (imageLower.contains(QRegularExpression(u"arch|blackarch|ublue-os/arch|bazzite-arch|arch-toolbox"_s))) {
+    if (imageLower.contains(QRegularExpression(u"arch|blackarch|ublue-os/arch|steambox|arch-toolbox"_s))) {
         return u"sudo pacman -U --noconfirm %1"_s.arg(quotedPath);
     }
     if (imageLower.contains(QRegularExpression(u"centos|rhel|rocky|alma|ubi[789]?/|amazonlinux|oracle"_s))) {
