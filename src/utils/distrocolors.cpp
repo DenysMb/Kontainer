@@ -27,7 +27,7 @@ QString colorForImage(const QString &image)
                                                {QRegularExpression(u"ubuntu|toolbx/ubuntu|ubuntu-toolbox"_s), u"#e95420"_s},
                                                {QRegularExpression(u"debian|neurodebian"_s), u"#d70a53"_s},
                                                {QRegularExpression(u"opensuse|tumbleweed|leap"_s), u"#73ba25"_s},
-                                               {QRegularExpression(u"arch|blackarch|ublue-os/arch|bazzite-arch|arch-toolbox"_s), u"#1793d1"_s},
+                                               {QRegularExpression(u"arch|blackarch|ublue-os/arch|steambox|arch-toolbox"_s), u"#1793d1"_s},
                                                {QRegularExpression(u"centos|rhel|rocky|alma|ubi[789]?/|amazonlinux"_s), u"#262577"_s},
                                                // Other distributions
                                                {QRegularExpression(u"gentoo"_s), u"#54487a"_s},
