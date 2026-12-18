@@ -13,6 +13,8 @@ Item {
     property bool isRefreshing: false
     property bool containerEngineAvailable: true
 
+    property bool canCreateDirectly: false
+
     signal createRequested
 
     anchors.fill: parent
@@ -21,15 +23,18 @@ Item {
         anchors.centerIn: parent
         visible: !status.containerEngineAvailable && !status.isRefreshing
         icon.name: "emblem-warning"
-        text: i18n("Container engine not found")
-        explanation: i18n("Podman or Docker is required to use Kontainer.\nPlease install one of them and click 'Refresh' (or restart the application).")
+        text: i18n("No container backend available")
+        explanation: i18n("Kontainer needs either Podman or Docker for Distrobox, or a running Kapsule daemon.\nPlease install one of them and click 'Refresh' (or restart the application).")
     }
 
     Kirigami.PlaceholderMessage {
         anchors.centerIn: parent
         visible: status.containerEngineAvailable && status.isEmpty && !status.isRefreshing
-        text: i18n("No containers found. Create a new container now?")
-        helpfulAction: Kirigami.Action {
+        text: i18n("No containers found")
+        helpfulAction: status.canCreateDirectly ? createAction : null
+
+        Kirigami.Action {
+            id: createAction
             text: i18n("Create Container")
             icon.name: "list-add"
             onTriggered: status.createRequested()

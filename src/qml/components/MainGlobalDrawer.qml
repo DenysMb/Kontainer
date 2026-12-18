@@ -12,7 +12,10 @@ Kirigami.GlobalDrawer {
     property bool fallbackToDistroColors: false
     property bool showContainerStatus: false
 
-    signal createRequested()
+    property bool canCreateDistrobox: false
+    property bool canCreateKapsule: false
+
+    signal createRequested(string backendId)
     signal shortcutRequested()
     signal cloneRequested(string containerName)
     signal showContainerIconsToggled(bool fallbackToDistroColors)
@@ -25,7 +28,8 @@ Kirigami.GlobalDrawer {
         Kirigami.Action {
             text: i18n("Create Container…")
             icon.name: "list-add"
-            onTriggered: drawer.createRequested()
+            enabled: drawer.canCreateDistrobox || drawer.canCreateKapsule
+            onTriggered: drawer.createRequested(drawer.canCreateDistrobox ? "distrobox" : "kapsule")
         },
         Kirigami.Action {
             text: i18n("Create Distrobox Shortcut…")

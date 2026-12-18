@@ -15,6 +15,13 @@ Kirigami.AbstractCard {
     property bool showContainerStatus: false
     property bool isPending: false
     property var stats: null
+    property var supportedActions: []
+
+    readonly property string backendLabel: card.container.backend === "kapsule" ? i18n("Kapsule") : i18n("Distrobox")
+
+    function supports(action) {
+        return card.supportedActions.indexOf(action) !== -1;
+    }
 
     signal installPackageRequested(string containerName, string containerImage)
     signal manageApplicationsRequested(string containerName)
@@ -60,27 +67,40 @@ Kirigami.AbstractCard {
                         font.bold: true
                     }
 
-                    Controls.Label {
-                        text: card.container.image || ""
-                        elide: Text.ElideRight
+                    RowLayout {
                         Layout.fillWidth: true
-                        font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        opacity: 0.7
+                        spacing: Kirigami.Units.smallSpacing
+
+                        Controls.Label {
+                            text: card.container.image || ""
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.7
+                        }
+
+                        Controls.Label {
+                            text: card.backendLabel
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.6
+                        }
                     }
 
                     ContainerStatusBadge {
+                        id: statusBadge
+                        visible: card.container.backend === "distrobox" && (card.supports("start") || card.supports("stop"))
                         status: card.container.status || ""
                         onToggleRequested: {
-                            if (status.toLowerCase().startsWith("up") || status.toLowerCase().indexOf("paus") >= 0) {
+                            if (statusBadge.isRunning && card.supports("stop")) {
                                 card.stopContainerRequested(card.container.name || "");
-                            } else {
+                            } else if (!statusBadge.isRunning && card.supports("start")) {
                                 card.startContainerRequested(card.container.name || "");
                             }
                         }
                     }
 
                     Row {
-                        visible: card.showContainerStatus && card.stats
+                        visible: card.showContainerStatus && card.supports("stats")
                         Layout.fillWidth: true
                         spacing: 0
 
@@ -91,7 +111,7 @@ Kirigami.AbstractCard {
                             opacity: 0.7
                         }
                         Controls.Label {
-                            text: card.stats ? card.stats.cpuPercent : ""
+                            text: card.stats ? card.stats.cpuPercent : "---"
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             opacity: 0.7
                         }
@@ -108,22 +128,14 @@ Kirigami.AbstractCard {
                             opacity: 0.7
                         }
                         Controls.Label {
-                            text: card.stats ? card.stats.memUsage : ""
+                            text: card.stats ? card.stats.memUsage : "---"
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             opacity: 0.7
                         }
                     }
 
-                    Controls.Label {
-                        visible: card.showContainerStatus && !card.stats
-                        Layout.fillWidth: true
-                        text: i18n("Measuring container status…")
-                        font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        opacity: 0.7
-                    }
-
                     Row {
-                        visible: card.showContainerStatus && card.stats
+                        visible: card.showContainerStatus && card.supports("stats") && !!card.stats
                         Layout.fillWidth: true
                         spacing: 0
 
@@ -145,7 +157,7 @@ Kirigami.AbstractCard {
                         }
 
                         Controls.Label {
-                            text: i18n("DISK: ")
+                            text: i18n("Disk I/O: ")
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             font.bold: true
                             opacity: 0.7
@@ -176,9 +188,12 @@ Kirigami.AbstractCard {
                 }
 
                 ContainerActionsToolbar {
+                    backendId: card.container.backend || ""
                     containerName: card.container.name || ""
                     containerImage: card.container.image || ""
                     containerStatus: card.container.status || ""
+                    containerState: card.container.state || "unknown"
+                    supportedActions: card.supportedActions
                     isPending: card.isPending
                     onInstallPackageRequested: function(containerName, containerImage) {
                         card.installPackageRequested(containerName, containerImage)

@@ -16,7 +16,7 @@ Item {
 
     readonly property string normalizedStatus: (status || "").toLowerCase()
     readonly property bool isPaused: normalizedStatus.indexOf("paus") >= 0
-    readonly property bool isRunning: normalizedStatus.startsWith("up") || isPaused
+    readonly property bool isRunning: normalizedStatus.startsWith("up") || normalizedStatus.startsWith("running") || isPaused
     readonly property color statusColor: isRunning ? (isPaused ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.positiveTextColor) : Kirigami.Theme.disabledTextColor
 
     implicitWidth: content.implicitWidth

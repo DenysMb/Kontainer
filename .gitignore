@@ -95,3 +95,6 @@ build/
 .vscode/
 .flatpak-builder/
 .cache/
+
+# Python bytecode from test helpers
+__pycache__/

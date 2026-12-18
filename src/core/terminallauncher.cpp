@@ -45,7 +45,7 @@ bool hostExecutableExists(const QString &executable)
 
     QProcess process;
 
-    process.start(QStringLiteral("flatpak-spawn"), {QStringLiteral("--host"), QStringLiteral("which"), executable});
+    process.start(QStringLiteral("flatpak-spawn"), TerminalLauncher::hostProbeArguments(executable));
 
     if (!process.waitForFinished(3000)) {
         process.kill();
@@ -166,6 +166,11 @@ TerminalLaunchConfig buildTerminalLaunchConfig(const QString &command, const QSt
 
 namespace TerminalLauncher
 {
+QStringList hostProbeArguments(const QString &executable)
+{
+    return {QStringLiteral("--host"), QStringLiteral("sh"), QStringLiteral("-c"), QStringLiteral("command -v %1").arg(KShell::quoteArg(executable))};
+}
+
 bool launch(const QString &command, const QString &workingDirectory, QObject *parent, const std::function<void(bool)> &onFinished)
 {
     Q_UNUSED(parent);

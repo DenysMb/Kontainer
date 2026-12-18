@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "containers/containerbackend.h"
+
 #include <QDir>
 #include <QObject>
 #include <QPointer>
@@ -24,7 +26,7 @@
  * Distrobox allows running Linux distributions as containers with full integration
  * with the host system.
  */
-class DistroboxManager : public QObject
+class DistroboxManager : public QObject, public ContainerBackend
 {
     Q_OBJECT
 
@@ -37,6 +39,36 @@ public:
      * that can be used to create containers.
      */
     explicit DistroboxManager(QObject *parent = nullptr);
+
+    /**
+     * @brief ContainerBackend identity of this manager.
+     * @return The "distrobox" backend identifier
+     */
+    [[nodiscard]] QString id() const override;
+
+    /**
+     * @brief Whether Podman or Docker is usable on the host.
+     * @return true when a container engine is available
+     */
+    [[nodiscard]] bool isAvailable() const override;
+
+    /**
+     * @brief Distrobox binary version, empty when unavailable.
+     * @return Version string reported by distrobox
+     */
+    [[nodiscard]] QString version() const override;
+
+    /**
+     * @brief Containers with normalized state alongside the raw status text.
+     * @return Container entries reported by distrobox
+     */
+    [[nodiscard]] QList<ContainerEntry> containers() const override;
+
+    /**
+     * @brief Actions this backend can perform, including Distrobox-only ones.
+     * @return Action identifiers consumed by the UI
+     */
+    [[nodiscard]] QStringList supportedActions() const override;
 
     /**
      * @struct ExportedApp
