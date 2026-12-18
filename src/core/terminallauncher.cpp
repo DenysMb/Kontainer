@@ -12,6 +12,7 @@
 #include <QFile>
 #include <QObject>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QStandardPaths>
 #include <QStringList>
 
@@ -19,6 +20,7 @@ namespace
 {
 struct TerminalLaunchConfig {
     QString commandLine;
+    QStringList hostArguments;
     QString desktopName;
     bool valid = false;
 };
@@ -65,7 +67,7 @@ TerminalLaunchConfig buildTerminalLaunchConfig(const QString &command, const QSt
     const QString terminalService = confGroup.readEntry("TerminalService");
 
     if (isFlatpakRuntime()) {
-        QString exec;
+        QStringList terminalArguments;
 
         const QStringList candidates = {terminalExec, QStringLiteral("konsole"), QStringLiteral("gnome-terminal"), QStringLiteral("xterm")};
 
@@ -84,31 +86,31 @@ TerminalLaunchConfig buildTerminalLaunchConfig(const QString &command, const QSt
                 continue;
             }
 
-            exec = candidate;
+            terminalArguments = parts;
             break;
         }
 
-        if (exec.isEmpty()) {
+        if (terminalArguments.isEmpty()) {
             return config;
         }
 
-        const QStringList execParts = KShell::splitArgs(exec);
-        const QString programName = execParts.isEmpty() ? QString() : execParts.first();
+        const QString programName = terminalArguments.first();
         const bool isKonsole = programName.startsWith(QLatin1String("konsole"));
         const bool isXterm = programName == QLatin1String("xterm");
 
         if (isKonsole && !workingDirectory.isEmpty()) {
-            exec += QStringLiteral(" --workdir %1").arg(KShell::quoteArg(workingDirectory));
+            terminalArguments << QStringLiteral("--workdir") << workingDirectory;
         }
 
         if (!command.isEmpty()) {
-            if (!isKonsole && isXterm) {
-                exec += QLatin1String(" -hold");
+            if (isXterm) {
+                terminalArguments << QStringLiteral("-hold");
             }
-            exec += QLatin1String(" -e /usr/bin/env ") + command;
+            terminalArguments << QStringLiteral("-e") << QStringLiteral("/usr/bin/env");
+            terminalArguments += QProcess::splitCommand(command);
         }
 
-        config.commandLine = QStringLiteral("flatpak-spawn --host -- %1").arg(exec);
+        config.hostArguments = TerminalLauncher::hostLaunchArguments(terminalArguments, QProcessEnvironment::systemEnvironment());
         config.valid = true;
 
         return config;
@@ -171,6 +173,22 @@ QStringList hostProbeArguments(const QString &executable)
     return {QStringLiteral("--host"), QStringLiteral("sh"), QStringLiteral("-c"), QStringLiteral("command -v %1").arg(KShell::quoteArg(executable))};
 }
 
+QStringList hostLaunchArguments(const QStringList &terminalArguments, const QProcessEnvironment &environment)
+{
+    QStringList arguments{QStringLiteral("--host")};
+    // The host helper may have started without the graphical session's environment.
+    // Forward only the display endpoints available in the sandbox.
+    for (const QString &name : {QStringLiteral("WAYLAND_DISPLAY"), QStringLiteral("DISPLAY")}) {
+        const QString value = environment.value(name);
+        if (!value.isEmpty()) {
+            arguments << QStringLiteral("--env=%1=%2").arg(name, value);
+        }
+    }
+    arguments << QStringLiteral("--");
+    arguments += terminalArguments;
+    return arguments;
+}
+
 bool launch(const QString &command, const QString &workingDirectory, QObject *parent, const std::function<void(bool)> &onFinished)
 {
     Q_UNUSED(parent);
@@ -200,7 +218,11 @@ bool launch(const QString &command, const QString &workingDirectory, QObject *pa
                          }
                      });
 
-    process->startCommand(config.commandLine);
+    if (config.hostArguments.isEmpty()) {
+        process->startCommand(config.commandLine);
+    } else {
+        process->start(QStringLiteral("flatpak-spawn"), config.hostArguments);
+    }
     if (!process->waitForStarted()) {
         process->deleteLater();
         if (onFinished) {
