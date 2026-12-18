@@ -8,6 +8,7 @@
 #include "distroboxmanager.h"
 #include "containers/containerstates.h"
 #include "distroboxcli.h"
+#include "distroboxstorage.h"
 #include "distrocolors.h"
 #include "packageinstallcommand.h"
 #include "terminallauncher.h"
@@ -30,10 +31,12 @@
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
+#include <QtConcurrentRun>
 #include <algorithm>
 #include <cstring>
 #include <distroicons.h>
 #include <sys/xattr.h>
+#include <utility>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -114,6 +117,15 @@ DistroboxManager::DistroboxManager(QObject *parent)
     const auto images = DistroboxCli::availableImages();
     m_availableImages = images.displayNames;
     m_fullImageNames = images.fullNames;
+
+    connect(&m_storageWatcher, &QFutureWatcher<QVariantMap>::finished, this, [this]() {
+        const auto finishedIds = std::exchange(m_activeStorageIds, {});
+        if (m_requestedStorageIds == finishedIds) {
+            Q_EMIT containerStorageReady(m_storageWatcher.result());
+        } else {
+            requestContainerStorage(m_requestedStorageIds);
+        }
+    });
 }
 
 // Lists all existing containers and their base images in JSON format
@@ -161,6 +173,7 @@ QList<ContainerEntry> DistroboxManager::containers() const
         entry.backend = QString::fromLatin1(ContainerBackendIds::Distrobox);
         entry.status = object.value(u"status"_s).toString();
         entry.state = ContainerStateMapping::fromDistroboxStatus(entry.status);
+        entry.extra.insert(u"engineId"_s, object.value(u"engineId"_s).toString());
         entries.append(entry);
     }
     return entries;
@@ -604,6 +617,17 @@ void DistroboxManager::requestContainerStats()
     }
 
     process->start(u"sh"_s, QStringList() << QLatin1String("-c") << command);
+}
+
+void DistroboxManager::requestContainerStorage(const QStringList &engineIds)
+{
+    m_requestedStorageIds = engineIds;
+    if (!m_activeStorageIds.isEmpty() || engineIds.isEmpty()) {
+        return;
+    }
+
+    m_activeStorageIds = engineIds;
+    m_storageWatcher.setFuture(QtConcurrent::run(DistroboxStorage::measure, engineIds, DistroboxCli::isFlatpak()));
 }
 
 QVariantList DistroboxManager::allApps(const QString &container)

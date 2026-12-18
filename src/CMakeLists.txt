@@ -21,6 +21,8 @@ target_sources(kontainer
     core/distroboxmanager.h
     core/distroboxcli.cpp
     core/distroboxcli.h
+    core/distroboxstorage.cpp
+    core/distroboxstorage.h
     core/kapsule/kapsuledbusclient.cpp
     core/kapsule/kapsuledbusclient.h
     core/kapsule/kapsulemanager.cpp
@@ -69,6 +71,7 @@ ecm_target_qml_sources(kontainer
 target_link_libraries(kontainer
     PRIVATE
     Qt6::Quick
+    Qt6::Concurrent
     Qt6::Qml
     Qt6::Gui
     Qt6::QuickControls2

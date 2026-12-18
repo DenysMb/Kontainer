@@ -9,6 +9,7 @@
 #include "containers/containerbackend.h"
 
 #include <QDir>
+#include <QFutureWatcher>
 #include <QObject>
 #include <QPointer>
 #include <QProcess>
@@ -349,6 +350,9 @@ public Q_SLOTS:
      */
     Q_INVOKABLE void requestContainerStats();
 
+    /// Requests a separate disk measurement for the listed engine IDs.
+    Q_INVOKABLE void requestContainerStorage(const QStringList &engineIds);
+
 Q_SIGNALS:
     /**
      * @brief Emitted when a container clone operation finishes.
@@ -368,6 +372,7 @@ Q_SIGNALS:
      * @param stats QVariantList of QVariantMap with keys: name, cpuPercent, memUsage, memPercent, netIo, blockIo, pids
      */
     void containerStatsReady(const QVariantList &stats);
+    void containerStorageReady(const QVariantMap &storage);
 
     /**
      * @brief Emitted when a new chunk of container log output is available.
@@ -385,6 +390,9 @@ private:
     QStringList m_fullImageNames; ///< List of full image names/URLs
     QPointer<QProcess> m_statsProcess; ///< Active stats fetch process, null when idle
     QPointer<QProcess> m_logsProcess; ///< Active logs stream process, null when idle
+    QFutureWatcher<QVariantMap> m_storageWatcher;
+    QStringList m_activeStorageIds;
+    QStringList m_requestedStorageIds;
 
     /**
      * @brief Lists available applications in a container without icon extraction

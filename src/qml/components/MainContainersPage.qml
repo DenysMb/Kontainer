@@ -16,6 +16,7 @@ Kirigami.ScrollablePage {
     property bool containerEngineAvailable: true
     property var pendingContainers: ({}) // Map of containerName -> bool
     property var containerStats: ({})
+    property var containerStorage: ({})
     property bool showContainerStatus: false
     property string statusFilter: "all" // all | running | stopped
     property string sortMode: "name" // name | status
@@ -224,6 +225,9 @@ Kirigami.ScrollablePage {
                 showContainerStatus: page.showContainerStatus
                 isPending: page.pendingContainers[modelData.key] || false
                 stats: page.containerStats[modelData.key] || null
+                storage: modelData.backend === "distrobox" ? (page.containerStorage[modelData.engineId] ?? null) : null
+                storagePending: modelData.backend === "distrobox" && !!modelData.engineId
+                    && page.containerStorage[modelData.engineId] === undefined
                 supportedActions: page.effectiveCapabilities[modelData.backend] || []
                 onInstallPackageRequested: function (containerName, containerImage) {
                     page.installPackageRequested(containerName, containerImage);

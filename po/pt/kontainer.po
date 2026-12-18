@@ -666,6 +666,29 @@ msgstr "Não disponível"
 msgid "Distrobox path"
 msgstr "Caminho do Distrobox"
 
+#: src/qml/components/ContainerCard.qml:144
+#, kde-format
+msgctxt "@info:status Writable layer plus any custom home"
+msgid "Disk: "
+msgstr "Disco: "
+
+#: src/qml/components/ContainerCard.qml:145
+#, kde-format
+msgctxt "@info:status Disk measurement"
+msgid "unavailable"
+msgstr "indisponível"
+
+#: src/qml/components/ContainerCard.qml:153
+#, kde-format
+msgctxt "@info:status %1 is the total disk size"
+msgid "Including base image: %1"
+msgstr "Com a imagem base: %1"
+
+#: src/qml/components/ContainerCard.qml:172
+#, kde-format
+msgid "Disk I/O: "
+msgstr "E/S de disco: "
+
 #, kde-format
 #~ msgid "--home /path/to/home (optional)"
 #~ msgstr "--home /caminho/para/home (opcional)"

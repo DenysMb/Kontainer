@@ -70,31 +70,27 @@ AvailableImages availableImages()
 QString containersJson()
 {
     bool success = false;
-    const QString namesOutput = runCommand(u"distrobox list | tail -n +2 | cut -d'|' -f2 | awk '{$1=$1;print}'"_s, success);
+    const QString output = runCommand(u"distrobox list --no-color"_s, success);
     if (!success) {
         return u"[]"_s;
     }
-
-    const QString imagesOutput = runCommand(u"distrobox list | tail -n +2 | cut -d'|' -f4 | awk '{$1=$1;print}'"_s, success);
-    if (!success) {
-        return u"[]"_s;
-    }
-
-    const QString statusOutput = runCommand(u"distrobox list | tail -n +2 | cut -d'|' -f3 | awk '{$1=$1;print}'"_s, success);
-    if (!success) {
-        return u"[]"_s;
-    }
-
-    const QStringList names = namesOutput.split(QChar::fromLatin1('\n'), Qt::SkipEmptyParts);
-    const QStringList images = imagesOutput.split(QChar::fromLatin1('\n'), Qt::SkipEmptyParts);
-    const QStringList statuses = statusOutput.split(QChar::fromLatin1('\n'), Qt::SkipEmptyParts);
 
     QJsonArray containerArray;
-    for (int i = 0; i < qMin(names.size(), qMin(images.size(), statuses.size())); ++i) {
+    bool foundHeader = false;
+    for (const QString &line : output.split(QLatin1Char('\n'))) {
+        const auto fields = line.split(QLatin1Char('|'));
+        if (fields.size() != 4) {
+            continue;
+        }
+        if (!foundHeader) {
+            foundHeader = fields[0].trimmed() == u"ID" && fields[1].trimmed() == u"NAME";
+            continue;
+        }
         QJsonObject container;
-        container[u"name"_s] = names[i];
-        container[u"image"_s] = images[i];
-        container[u"status"_s] = statuses[i];
+        container[u"engineId"_s] = fields[0].trimmed();
+        container[u"name"_s] = fields[1].trimmed();
+        container[u"status"_s] = fields[2].trimmed();
+        container[u"image"_s] = fields[3].trimmed();
         containerArray.append(container);
     }
 

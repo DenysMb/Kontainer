@@ -636,3 +636,26 @@ msgstr ""
 #, kde-format
 msgid "Package files"
 msgstr ""
+
+#: src/qml/components/ContainerCard.qml:144
+#, kde-format
+msgctxt "@info:status Writable layer plus any custom home"
+msgid "Disk: "
+msgstr ""
+
+#: src/qml/components/ContainerCard.qml:145
+#, kde-format
+msgctxt "@info:status Disk measurement"
+msgid "unavailable"
+msgstr ""
+
+#: src/qml/components/ContainerCard.qml:153
+#, kde-format
+msgctxt "@info:status %1 is the total disk size"
+msgid "Including base image: %1"
+msgstr ""
+
+#: src/qml/components/ContainerCard.qml:172
+#, kde-format
+msgid "Disk I/O: "
+msgstr ""

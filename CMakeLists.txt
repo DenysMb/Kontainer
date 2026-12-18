@@ -34,6 +34,7 @@ ecm_setup_version(${PROJECT_VERSION} VARIABLE_PREFIX KONTAINER VERSION_HEADER
 
 find_package(Qt6 ${QT6_MIN_VERSION} REQUIRED COMPONENTS
     Core
+    Concurrent
     Quick
     Test
     Gui

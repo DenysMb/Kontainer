@@ -15,12 +15,32 @@ Kirigami.AbstractCard {
     property bool showContainerStatus: false
     property bool isPending: false
     property var stats: null
+    property var storage: null
+    property bool storagePending: false
     property var supportedActions: []
 
     readonly property string backendLabel: card.container.backend === "kapsule" ? i18n("Kapsule") : i18n("Distrobox")
 
     function supports(action) {
         return card.supportedActions.indexOf(action) !== -1;
+    }
+
+    component StatusMetric: Row {
+        property alias label: metricLabel.text
+        property alias value: metricValue.text
+
+        Controls.Label {
+            id: metricLabel
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            font.bold: true
+            opacity: 0.7
+        }
+
+        Controls.Label {
+            id: metricValue
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            opacity: 0.7
+        }
     }
 
     signal installPackageRequested(string containerName, string containerImage)
@@ -99,90 +119,64 @@ Kirigami.AbstractCard {
                         }
                     }
 
-                    Row {
+                    Flow {
                         visible: card.showContainerStatus && card.supports("stats")
                         Layout.fillWidth: true
-                        spacing: 0
+                        Layout.preferredWidth: cpuMetric.implicitWidth + ramMetric.implicitWidth + spacing
+                            + (diskMetric.visible ? diskMetric.implicitWidth + spacing : 0)
+                        spacing: Kirigami.Units.smallSpacing * 2
 
-                        Controls.Label {
-                            text: i18n("CPU: ")
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            font.bold: true
-                            opacity: 0.7
-                        }
-                        Controls.Label {
-                            text: card.stats ? card.stats.cpuPercent : "---"
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            opacity: 0.7
+                        StatusMetric {
+                            id: cpuMetric
+                            label: i18n("CPU: ")
+                            value: card.stats ? card.stats.cpuPercent : "---"
                         }
 
-                        Item {
-                            width: Kirigami.Units.smallSpacing * 2
-                            height: 1
+                        StatusMetric {
+                            id: ramMetric
+                            label: i18n("RAM: ")
+                            value: card.stats ? card.stats.memUsage : "---"
                         }
 
-                        Controls.Label {
-                            text: i18n("RAM: ")
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            font.bold: true
-                            opacity: 0.7
-                        }
-                        Controls.Label {
-                            text: card.stats ? card.stats.memUsage : "---"
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            opacity: 0.7
+                        StatusMetric {
+                            id: diskMetric
+                            visible: card.storagePending || card.storage !== null
+                            label: i18nc("@info:status Writable layer plus any custom home", "Disk: ")
+                            value: card.storagePending ? "---" : (card.storage?.writable || i18nc("@info:status Disk measurement", "unavailable"))
                         }
                     }
 
-                    Row {
+                    Controls.Label {
+                        visible: card.showContainerStatus && card.supports("stats") && !!card.storage?.total
+                        Layout.fillWidth: true
+                        wrapMode: Text.Wrap
+                        text: i18nc("@info:status %1 is the total disk size", "Including base image: %1", card.storage?.total ?? "")
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                        opacity: 0.7
+                    }
+
+                    Flow {
                         visible: card.showContainerStatus && card.supports("stats") && !!card.stats
                         Layout.fillWidth: true
-                        spacing: 0
+                        Layout.preferredWidth: netMetric.implicitWidth + diskIoMetric.implicitWidth + pidsMetric.implicitWidth + spacing * 2
+                        spacing: Kirigami.Units.smallSpacing * 2
 
-                        Controls.Label {
-                            text: i18n("NET: ")
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            font.bold: true
-                            opacity: 0.7
-                        }
-                        Controls.Label {
-                            text: card.stats ? String(card.stats.netIo).replace(/ /g, "") : ""
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            opacity: 0.7
+                        StatusMetric {
+                            id: netMetric
+                            label: i18n("NET: ")
+                            value: (card.stats?.netIo ?? "").replace(/ /g, "")
                         }
 
-                        Item {
-                            width: Kirigami.Units.smallSpacing * 2
-                            height: 1
+                        StatusMetric {
+                            id: diskIoMetric
+                            label: i18n("Disk I/O: ")
+                            value: (card.stats?.blockIo ?? "").replace(/ /g, "")
                         }
 
-                        Controls.Label {
-                            text: i18n("Disk I/O: ")
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            font.bold: true
-                            opacity: 0.7
-                        }
-                        Controls.Label {
-                            text: card.stats ? String(card.stats.blockIo).replace(/ /g, "") : ""
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            opacity: 0.7
-                        }
-
-                        Item {
-                            width: Kirigami.Units.smallSpacing * 2
-                            height: 1
-                        }
-
-                        Controls.Label {
-                            text: i18n("PIDS: ")
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            font.bold: true
-                            opacity: 0.7
-                        }
-                        Controls.Label {
-                            text: card.stats ? card.stats.pids : ""
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            opacity: 0.7
+                        StatusMetric {
+                            id: pidsMetric
+                            label: i18n("PIDS: ")
+                            value: card.stats?.pids ?? ""
                         }
                     }
                 }

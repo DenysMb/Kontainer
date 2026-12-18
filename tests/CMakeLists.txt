@@ -21,6 +21,14 @@ target_link_libraries(containertest
 
 add_test(NAME containertest COMMAND containertest)
 
+add_executable(distroboxstoragetest
+    distroboxstoragetest.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/distroboxstorage.cpp
+)
+target_include_directories(distroboxstoragetest PRIVATE ${CMAKE_SOURCE_DIR}/src/core)
+target_link_libraries(distroboxstoragetest PRIVATE Qt6::Core Qt6::Test KF6::CoreAddons)
+add_test(NAME distroboxstoragetest COMMAND distroboxstoragetest)
+
 add_executable(terminallaunchertest
     terminallaunchertest.cpp
     ${CMAKE_SOURCE_DIR}/src/core/terminallauncher.cpp
@@ -37,7 +45,8 @@ if(QML_TEST_RUNNER)
     add_test(NAME main_global_drawer COMMAND ${QML_TEST_RUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_main_global_drawer.qml)
     add_test(NAME kapsule_images_dialog COMMAND ${QML_TEST_RUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_kapsule_images_dialog.qml)
     add_test(NAME kapsule_config_dialog COMMAND ${QML_TEST_RUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_kapsule_config_dialog.qml)
-    set_tests_properties(create_dialog_geometry remove_dialog main_global_drawer kapsule_images_dialog kapsule_config_dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+    add_test(NAME container_card_storage COMMAND ${QML_TEST_RUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_container_card_storage.qml)
+    set_tests_properties(create_dialog_geometry remove_dialog main_global_drawer kapsule_images_dialog kapsule_config_dialog container_card_storage PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
 endif()
 
 add_executable(kapsuledbustest

@@ -26,6 +26,7 @@ Kirigami.ApplicationWindow {
     property bool refreshing: false
     property bool containerEngineAvailable: true
     property var containerStats: ({})
+    property var containerStorage: ({})
     property var backendCapabilities: ({})
     property var backendIds: []
     property var cachedDistroboxContainers: []
@@ -42,6 +43,15 @@ Kirigami.ApplicationWindow {
     property alias showContainerStatus: kontainerSettings.showStatus
 
     readonly property var distroboxContainers: containersPage.containersList.filter(entry => entry.backend === "distrobox")
+    readonly property var storageContainerIds: root.showContainerStatus && root.supportsAction("distrobox", "stats")
+        ? root.cachedDistroboxContainers.map(entry => entry.engineId).filter(id => id).sort() : []
+    readonly property string storageInventory: root.storageContainerIds.join(",")
+
+    onStorageInventoryChanged: {
+        if (storageContainerIds.length === 0)
+            containerStorage = ({});
+        distroBoxManager.requestContainerStorage(storageContainerIds);
+    }
 
     function refresh() {
         kapsuleManager.refresh();
@@ -111,6 +121,13 @@ Kirigami.ApplicationWindow {
             }
             containerStats = map;
         }
+        function onContainerStorageReady(storage) {
+            // A missing key is still loading; a checked ID without a result has no metric.
+            const results = ({});
+            for (const id of root.storageContainerIds)
+                results[id] = storage[id] ?? null;
+            root.containerStorage = results;
+        }
     }
 
     Connections {
@@ -148,6 +165,12 @@ Kirigami.ApplicationWindow {
         onTriggered: distroBoxManager.requestContainerStats()
     }
 
+    Timer {
+        interval: 60000
+        repeat: true
+        running: root.storageContainerIds.length > 0
+        onTriggered: distroBoxManager.requestContainerStorage(root.storageContainerIds)
+    }
 
     globalDrawer: MainGlobalDrawer {
         hasContainers: root.distroboxContainers.length > 0
@@ -216,6 +239,7 @@ Kirigami.ApplicationWindow {
         appRefreshing: root.refreshing
         containerEngineAvailable: root.containerEngineAvailable
         containerStats: root.containerStats
+        containerStorage: root.containerStorage
         backendCapabilities: root.backendCapabilities
         onCreateRequested: function(backendId) {
             if (!createDialog.isCreating)
