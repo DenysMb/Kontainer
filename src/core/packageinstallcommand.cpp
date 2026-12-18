@@ -30,7 +30,9 @@ std::optional<QString> forImage(const QString &image, const QString &packagePath
     if (imageLower.contains(QRegularExpression(u"arch|blackarch|ublue-os/arch|steambox|arch-toolbox"_s))) {
         return u"sudo pacman -U --noconfirm %1"_s.arg(quotedPath);
     }
-    if (imageLower.contains(QRegularExpression(u"centos|rhel|rocky|alma|ubi[789]?/|amazonlinux|oracle"_s))) {
+    // Azure Linux 3 uses tdnf; only the full Azure Linux 4 images provide dnf.
+    static const QRegularExpression azureLinux4(u"^mcr\\.microsoft\\.com/azurelinux/core:4(?:-[0-9]{10})?(?:-(?:amd64|arm64))?(?:@sha256:[0-9a-f]{64})?$"_s);
+    if (imageLower.contains(QRegularExpression(u"centos|rhel|rocky|alma|ubi[789]?/|amazonlinux|oracle"_s)) || azureLinux4.match(imageLower).hasMatch()) {
         return u"sudo dnf install %1"_s.arg(quotedPath);
     }
     if (imageLower.contains(QRegularExpression(u"alpine"_s))) {
