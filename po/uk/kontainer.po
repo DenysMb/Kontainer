@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kontainer 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/DenysMb/Kontainer \n"
-"POT-Creation-Date: 2025-12-22 20:24+0000\n"
-"PO-Revision-Date: 2026-11-03 21:32+0100\n"
+"POT-Creation-Date: 2025-12-22 21:27+0100\n"
+"PO-Revision-Date: 2026-12-30 22:21+0100\n"
 "Last-Translator: Andrii Butsvin "
 "<58703326+andreysey@users.noreply.github.com>\n"
 "Language-Team: Ukrainian\n"
@@ -28,31 +28,31 @@ msgstr "Kontainer"
 msgid "container;podman;distrobox;"
 msgstr "container;podman;distrobox;контейнер;"
 
-#: io.github.DenysMb.Kontainer.desktop:12 src/main.cpp:46
+#: io.github.DenysMb.Kontainer.desktop:12 src/main.cpp:47
 #, kde-format
 msgid "Manage Distrobox containers"
 msgstr "Керування контейнерами Distrobox"
 
-#: po/rc.cpp:1 src/main.cpp:55 rc.cpp:1
+#: po/rc.cpp:1 src/main.cpp:53 rc.cpp:1
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Andrii Butsvin"
 
-#: po/rc.cpp:2 src/main.cpp:55 rc.cpp:2
+#: po/rc.cpp:2 src/main.cpp:53 rc.cpp:2
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "58703326+andreysey@users.noreply.github.com"
 
-#: src/core/distroboxmanager.cpp:308 src/core/distroboxmanager.cpp:338
-#: src/core/distroboxmanager.cpp:358 src/core/distroboxmanager.cpp:367
-#: src/core/distroboxmanager.cpp:442
+#: src/core/distroboxmanager.cpp:405 src/core/distroboxmanager.cpp:435
+#: src/core/distroboxmanager.cpp:454 src/core/distroboxmanager.cpp:463
+#: src/core/distroboxmanager.cpp:538
 #, kde-format
 msgid "Press any key to close this terminal…"
 msgstr "Натисніть будь-яку клавішу, щоб закрити цей термінал…"
 
-#: src/core/distroboxmanager.cpp:426
+#: src/core/distroboxmanager.cpp:522
 #, kde-format
 msgid ""
 "Cannot automatically install packages for this distribution.\n"
@@ -63,18 +63,18 @@ msgstr ""
 "Увійдіть у контейнер distrobox вручну та встановіть пакунок відповідним "
 "менеджером пакунків."
 
-#: src/main.cpp:42
+#: src/main.cpp:43
 #, kde-format
 msgctxt "@title"
 msgid "Kontainer"
 msgstr "Kontainer"
 
-#: src/main.cpp:50
+#: src/main.cpp:51
 #, kde-format
 msgid "Denys Madureira (c) 2025"
 msgstr "Denys Madureira (c) 2025"
 
-#: src/main.cpp:51
+#: src/main.cpp:52
 #, kde-format
 msgctxt "@info:credit"
 msgid "Denys Madureira"
@@ -86,13 +86,33 @@ msgctxt "@info:credit"
 msgid "Author"
 msgstr "Автор"
 
+#: src/qml/About.qml:14 src/qml/DistroboxCreateDialog.qml:635
+#, kde-format
+msgid "Backend"
+msgstr "Модуль"
+
+#: src/qml/About.qml:19
+#, kde-format
+msgid "Distrobox version"
+msgstr "Версія Distrobox"
+
+#: src/qml/About.qml:20 src/qml/About.qml:25
+#, kde-format
+msgid "Not available"
+msgstr "Недоступно"
+
+#: src/qml/About.qml:24
+#, kde-format
+msgid "Distrobox path"
+msgstr "Шлях до Distrobox"
+
 #: src/qml/ApplicationsWindow.qml:19
 #, kde-format
 msgid "Applications Management - %1"
 msgstr "Керування програмами — %1"
 
-#: src/qml/ApplicationsWindow.qml:126
-#: src/qml/components/MainContainersPage.qml:55
+#: src/qml/ApplicationsWindow.qml:126 src/qml/BinariesWindow.qml:93
+#: src/qml/components/MainContainersPage.qml:86
 #, kde-format
 msgid "Refresh"
 msgstr "Оновити"
@@ -147,6 +167,7 @@ msgstr ""
 "вдається виявити."
 
 #: src/qml/ApplicationsWindow.qml:290 src/qml/ApplicationsWindow.qml:350
+#: src/qml/BinariesWindow.qml:256 src/qml/BinariesWindow.qml:318
 #, kde-format
 msgid "Unexport"
 msgstr "Скасувати експорт"
@@ -156,7 +177,7 @@ msgstr "Скасувати експорт"
 msgid "Failed to unexport application"
 msgstr "Не вдалося скасувати експорт програми"
 
-#: src/qml/ApplicationsWindow.qml:350
+#: src/qml/ApplicationsWindow.qml:350 src/qml/BinariesWindow.qml:318
 #, kde-format
 msgid "Export"
 msgstr "Експортувати"
@@ -190,489 +211,6 @@ msgstr "Програм: %1"
 #, kde-format
 msgid "Clear Selection"
 msgstr "Зняти позначення"
-
-#: src/qml/components/ContainerActionsToolbar.qml:39
-#, kde-format
-msgid "Stop Container"
-msgstr "Зупинити контейнер"
-
-#: src/qml/components/ContainerActionsToolbar.qml:39
-#, kde-format
-msgid "Start Container"
-msgstr "Запустити контейнер"
-
-#: src/qml/components/ContainerActionsToolbar.qml:51
-#, kde-format
-msgid "Manage Applications"
-msgstr "Керувати програмами"
-
-#: src/qml/components/ContainerActionsToolbar.qml:57
-#, kde-format
-msgid "Open Terminal"
-msgstr "Відкрити термінал"
-
-#: src/qml/components/ContainerActionsToolbar.qml:62
-#, kde-format
-msgid "More options"
-msgstr "Додаткові параметри"
-
-#: src/qml/components/ContainerActionsToolbar.qml:67
-#, kde-format
-msgid "Install Package"
-msgstr "Встановити пакунок"
-
-#: src/qml/components/ContainerActionsToolbar.qml:73
-#, kde-format
-msgid "Reboot Container"
-msgstr "Перезапустити контейнер"
-
-#: src/qml/components/ContainerActionsToolbar.qml:79
-#, kde-format
-msgid "Upgrade Container"
-msgstr "Оновити контейнер"
-
-#: src/qml/components/ContainerActionsToolbar.qml:85
-#, kde-format
-msgid "Clone Container"
-msgstr "Клонувати контейнер"
-
-#: src/qml/components/ContainerActionsToolbar.qml:91
-#, kde-format
-msgid "Remove Container"
-msgstr "Вилучити контейнер"
-
-#: src/qml/components/ContainerListStatus.qml:24
-#, kde-format
-msgid "Container engine not found"
-msgstr "Не знайдено рушія контейнерів"
-
-#: src/qml/components/ContainerListStatus.qml:25
-#, kde-format
-msgid ""
-"Podman or Docker is required to use Kontainer.\n"
-"Please install one of them and click 'Refresh' (or restart the application)."
-msgstr ""
-"Для роботи Kontainer потрібен Podman або Docker.\n"
-"Встановіть один із них і натисніть «Оновити» (або перезапустіть програму)."
-
-#: src/qml/components/ContainerListStatus.qml:31
-#, kde-format
-msgid "No containers found. Create a new container now?"
-msgstr "Контейнерів не знайдено. Створити новий контейнер?"
-
-#: src/qml/components/ContainerListStatus.qml:33
-#, kde-format
-msgid "Create Container"
-msgstr "Створити контейнер"
-
-#: src/qml/components/MainContainersPage.qml:35
-#, kde-format
-msgid "Distrobox Containers"
-msgstr "Контейнери Distrobox"
-
-#: src/qml/components/MainContainersPage.qml:43
-#, kde-format
-msgid "Create…"
-msgstr "Створити…"
-
-#: src/qml/components/MainContainersPage.qml:49
-#, kde-format
-msgid "Upgrade all…"
-msgstr "Оновити всі…"
-
-#: src/qml/components/MainGlobalDrawer.qml:24
-#, kde-format
-msgid "Create Container…"
-msgstr "Створити контейнер…"
-
-#: src/qml/components/MainGlobalDrawer.qml:29
-#, kde-format
-msgid "Create Distrobox Shortcut…"
-msgstr "Створити ярлик Distrobox…"
-
-#: src/qml/components/MainGlobalDrawer.qml:38
-#, kde-format
-msgid "Show Container Icons"
-msgstr "Показувати піктограми контейнерів"
-
-#: src/qml/components/MainGlobalDrawer.qml:45
-#, kde-format
-msgid "Clone Container…"
-msgstr "Клонувати контейнер…"
-
-#: src/qml/components/MainGlobalDrawer.qml:54
-#, kde-format
-msgid "Open Distrobox Documentation"
-msgstr "Відкрити документацію Distrobox"
-
-#: src/qml/components/MainGlobalDrawer.qml:59
-#, kde-format
-msgid "Open Distrobox Useful Tips"
-msgstr "Відкрити корисні поради Distrobox"
-
-#: src/qml/components/MainGlobalDrawer.qml:67
-#, kde-format
-msgid "About Kontainer"
-msgstr "Про Kontainer"
-
-#: src/qml/DistroboxCloneDialog.qml:14
-#, kde-format
-msgid "Clone container"
-msgstr "Клонування контейнера"
-
-#: src/qml/DistroboxCloneDialog.qml:32
-#, kde-format
-msgid "No containers available to clone."
-msgstr "Немає контейнерів, які можна клонувати."
-
-#: src/qml/DistroboxCloneDialog.qml:62
-#, kde-format
-msgid "Select a container to clone."
-msgstr "Виберіть контейнер для клонування."
-
-#: src/qml/DistroboxCloneDialog.qml:68
-#, kde-format
-msgid "Choose a name for the cloned container."
-msgstr "Виберіть назву для клонованого контейнера."
-
-#: src/qml/DistroboxCloneDialog.qml:74
-#, kde-format
-msgid "Failed to launch clone command. Check your setup and try again."
-msgstr ""
-"Не вдалося запустити команду клонування. Перевірте налаштування й повторіть "
-"спробу."
-
-#: src/qml/DistroboxCloneDialog.qml:89
-#, kde-format
-msgid "Container"
-msgstr "Контейнер"
-
-#: src/qml/DistroboxCloneDialog.qml:107 src/qml/DistroboxCreateDialog.qml:436
-#, kde-format
-msgid "Name"
-msgstr "Назва"
-
-#: src/qml/DistroboxCloneDialog.qml:108
-#, kde-format
-msgid "fedora-clone"
-msgstr "fedora-clone"
-
-#: src/qml/DistroboxCreateDialog.qml:15
-#, kde-format
-msgid "Select image"
-msgstr "Виберіть образ"
-
-#: src/qml/DistroboxCreateDialog.qml:15
-#, kde-format
-msgid "Create new container"
-msgstr "Створення контейнера"
-
-#: src/qml/DistroboxCreateDialog.qml:35
-#, kde-format
-msgctxt "Short name of advanced option"
-msgid "arguments"
-msgstr "аргументи"
-
-#: src/qml/DistroboxCreateDialog.qml:39
-#, kde-format
-msgctxt "Short name of advanced option"
-msgid "custom home"
-msgstr "власна домашня тека"
-
-#: src/qml/DistroboxCreateDialog.qml:43
-#, kde-format
-msgid "%1 volume"
-msgid_plural "%1 volumes"
-msgstr[0] "%1 том"
-msgstr[1] "%1 томи"
-msgstr[2] "%1 томів"
-
-#: src/qml/DistroboxCreateDialog.qml:46
-#, kde-format
-msgctxt "Separator between enabled advanced options"
-msgid ", "
-msgstr ", "
-
-#: src/qml/DistroboxCreateDialog.qml:65
-#, kde-format
-msgid "Choose .ini file"
-msgstr "Виберіть файл .ini"
-
-#: src/qml/DistroboxCreateDialog.qml:67
-#, kde-format
-msgid "INI files (*.ini)"
-msgstr "Файли INI (*.ini)"
-
-#: src/qml/DistroboxCreateDialog.qml:75
-#, kde-format
-msgid "Select custom home directory"
-msgstr "Виберіть власну домашню теку"
-
-#: src/qml/DistroboxCreateDialog.qml:83
-#, kde-format
-msgid "Select volume directory"
-msgstr "Виберіть теку для тому"
-
-#: src/qml/DistroboxCreateDialog.qml:101
-#, kde-format
-msgid "Creating…"
-msgstr "Створення…"
-
-#: src/qml/DistroboxCreateDialog.qml:101
-#, kde-format
-msgid "Create"
-msgstr "Створити"
-
-#: src/qml/DistroboxCreateDialog.qml:108
-#, kde-format
-msgid "Assemble"
-msgstr "Зібрати"
-
-#: src/qml/DistroboxCreateDialog.qml:121
-#, kde-format
-msgid "Cancel"
-msgstr "Скасувати"
-
-#: src/qml/DistroboxCreateDialog.qml:195
-#, kde-format
-msgid "Use custom image: %1"
-msgstr "Використати власний образ: %1"
-
-#: src/qml/DistroboxCreateDialog.qml:267
-#, kde-format
-msgid "Name and Image fields are required"
-msgstr "Поля «Назва» та «Образ» є обов’язковими"
-
-#: src/qml/DistroboxCreateDialog.qml:320
-#, kde-format
-msgid "Failed to create container. Please check your input and try again."
-msgstr ""
-"Не вдалося створити контейнер. Перевірте введені дані й повторіть спробу."
-
-#: src/qml/DistroboxCreateDialog.qml:412
-#, kde-format
-msgid "Creating container…"
-msgstr "Створення контейнера…"
-
-#: src/qml/DistroboxCreateDialog.qml:418
-#, kde-format
-msgid "This may take a few minutes"
-msgstr "Це може тривати кілька хвилин"
-
-#: src/qml/DistroboxCreateDialog.qml:437
-#, kde-format
-msgid "Fedora"
-msgstr "Fedora"
-
-#: src/qml/DistroboxCreateDialog.qml:451
-#, kde-format
-msgid "Image"
-msgstr "Образ"
-
-#: src/qml/DistroboxCreateDialog.qml:459
-#, kde-format
-msgid "Select container image…"
-msgstr "Виберіть образ контейнера…"
-
-#: src/qml/DistroboxCreateDialog.qml:474
-#, kde-format
-msgid "Custom image: %1"
-msgstr "Власний образ: %1"
-
-#: src/qml/DistroboxCreateDialog.qml:483
-#, kde-format
-msgid "Additional Options"
-msgstr "Додаткові параметри"
-
-#: src/qml/DistroboxCreateDialog.qml:484
-#, kde-format
-msgid "Enable systemd init support"
-msgstr "Увімкнути підтримку systemd як init"
-
-#: src/qml/DistroboxCreateDialog.qml:491
-#, kde-format
-msgid "Enable NVIDIA GPU support"
-msgstr "Увімкнути підтримку відеокарт NVIDIA"
-
-#: src/qml/DistroboxCreateDialog.qml:505
-#, kde-format
-msgid "Hide advanced options"
-msgstr "Сховати розширені параметри"
-
-#: src/qml/DistroboxCreateDialog.qml:505
-#, kde-format
-msgid "Show advanced options"
-msgstr "Показати розширені параметри"
-
-#: src/qml/DistroboxCreateDialog.qml:510
-#, kde-format
-msgid "Some advanced options are set"
-msgstr "Деякі розширені параметри задано"
-
-#: src/qml/DistroboxCreateDialog.qml:521
-#, kde-format
-msgid "Using advanced options: %1"
-msgstr "Використовуються розширені параметри: %1"
-
-#: src/qml/DistroboxCreateDialog.qml:521
-#, kde-format
-msgid "No advanced options set"
-msgstr "Розширені параметри не задано"
-
-#: src/qml/DistroboxCreateDialog.qml:532
-#, kde-format
-msgid "Arguments"
-msgstr "Аргументи"
-
-#: src/qml/DistroboxCreateDialog.qml:533
-#, kde-format
-msgid "Additional arguments (optional)"
-msgstr "Додаткові аргументи (необов’язково)"
-
-#: src/qml/DistroboxCreateDialog.qml:538
-#, kde-format
-msgid "Custom Home"
-msgstr "Власна домашня тека"
-
-#: src/qml/DistroboxCreateDialog.qml:549
-#, kde-format
-msgid "Use custom home directory"
-msgstr "Використовувати власну домашню теку"
-
-#: src/qml/DistroboxCreateDialog.qml:560
-#, kde-format
-msgid "Clear custom home directory"
-msgstr "Очистити власну домашню теку"
-
-#: src/qml/DistroboxCreateDialog.qml:568
-#, kde-format
-msgid "By default, the container will use your home directory"
-msgstr "Типово контейнер використовуватиме вашу домашню теку"
-
-#: src/qml/DistroboxCreateDialog.qml:576
-#, kde-format
-msgid "Additional Volumes"
-msgstr "Додаткові томи"
-
-#: src/qml/DistroboxCreateDialog.qml:613
-#, kde-format
-msgid "Remove volume"
-msgstr "Вилучити том"
-
-#: src/qml/DistroboxCreateDialog.qml:623
-#, kde-format
-msgid "Add Volume"
-msgstr "Додати том"
-
-#: src/qml/DistroboxCreateDialog.qml:631
-#, kde-format
-msgid "Mount additional directories inside the container"
-msgstr "Змонтувати додаткові теки всередині контейнера"
-
-#: src/qml/DistroboxCreateDialog.qml:645
-#, kde-format
-msgid ""
-"Use Assemble to pick a distrobox.ini manifest. Kontainer will run "
-"\"distrobox assemble create --file <manifest>\" to build every container "
-"listed there."
-msgstr ""
-"Скористайтеся кнопкою «Зібрати», щоб вибрати маніфест distrobox.ini. "
-"Kontainer виконає \"distrobox assemble create --file <manifest>\", щоб "
-"створити всі контейнери, перелічені в ньому."
-
-#: src/qml/DistroboxCreateDialog.qml:659
-#, kde-format
-msgid "Command preview"
-msgstr "Попередній перегляд команди"
-
-#: src/qml/DistroboxCreateDialog.qml:685
-#, kde-format
-msgid "Search images…"
-msgstr "Шукати образи…"
-
-#: src/qml/DistroboxCreateDialog.qml:763
-#, kde-format
-msgid "Type to search for images"
-msgstr "Почніть вводити, щоб шукати образи"
-
-#: src/qml/DistroboxRemoveDialog.qml:15
-#, kde-format
-msgid "Remove container"
-msgstr "Вилучення контейнера"
-
-#: src/qml/DistroboxRemoveDialog.qml:36
-#, kde-format
-msgid "Failed to remove container"
-msgstr "Не вдалося вилучити контейнер"
-
-#: src/qml/DistroboxRemoveDialog.qml:47
-#, kde-format
-msgid "Are you sure you want to remove %1?"
-msgstr "Ви справді хочете вилучити %1?"
-
-#: src/qml/DistroboxRemoveDialog.qml:53
-#, kde-format
-msgid "This action cannot be undone."
-msgstr "Цю дію неможливо скасувати."
-
-#: src/qml/DistroboxShortcutDialog.qml:19
-#, kde-format
-msgid "Create Distrobox Shortcuts"
-msgstr "Створення ярликів Distrobox"
-
-#: src/qml/DistroboxShortcutDialog.qml:38
-#, kde-format
-msgid "Create shortcuts for all containers"
-msgstr "Створити ярлики для всіх контейнерів"
-
-#: src/qml/DistroboxShortcutDialog.qml:48
-#, kde-format
-msgid "Alternatively, select a specific container:"
-msgstr "Або виберіть окремий контейнер:"
-
-#: src/qml/ErrorDialog.qml:15
-#, kde-format
-msgid "Error"
-msgstr "Помилка"
-
-#: src/qml/ErrorDialog.qml:19
-#, kde-format
-msgid ""
-"Failed to create container.\n"
-"Please check your input and try again."
-msgstr ""
-"Не вдалося створити контейнер.\n"
-"Перевірте введені дані й повторіть спробу."
-
-#: src/qml/FilePickerDialog.qml:12
-#, kde-format
-msgid "Choose Package"
-msgstr "Виберіть пакунок"
-
-#: src/qml/FilePickerDialog.qml:13
-#, kde-format
-msgid "Package files"
-msgstr "Файли пакунків"
-
-#: src/qml/About.qml:14
-#, kde-format
-msgid "Backend"
-msgstr "Модуль"
-
-#: src/qml/About.qml:19
-#, kde-format
-msgid "Distrobox version"
-msgstr "Версія Distrobox"
-
-#: src/qml/About.qml:20 src/qml/About.qml:25
-#, kde-format
-msgid "Not available"
-msgstr "Недоступно"
-
-#: src/qml/About.qml:24
-#, kde-format
-msgid "Distrobox path"
-msgstr "Шлях до Distrobox"
 
 #: src/qml/BinariesWindow.qml:18
 #, kde-format
@@ -736,27 +274,929 @@ msgstr "Не вдалося скасувати експорт виконуван
 msgid "Failed to export binary"
 msgstr "Не вдалося експортувати виконуваний файл"
 
-#: src/qml/components/ContainerActionsToolbar.qml:74
+#: src/qml/components/ContainerActionsToolbar.qml:47
+#, kde-format
+msgid "Stop Container"
+msgstr "Зупинити контейнер"
+
+#: src/qml/components/ContainerActionsToolbar.qml:47
+#, kde-format
+msgid "Start Container"
+msgstr "Запустити контейнер"
+
+#: src/qml/components/ContainerActionsToolbar.qml:60
+#, kde-format
+msgid "Manage Applications"
+msgstr "Керувати програмами"
+
+#: src/qml/components/ContainerActionsToolbar.qml:67
+#, kde-format
+msgid "Open Terminal"
+msgstr "Відкрити термінал"
+
+#: src/qml/components/ContainerActionsToolbar.qml:73
+#, kde-format
+msgid "More options"
+msgstr "Додаткові параметри"
+
+#: src/qml/components/ContainerActionsToolbar.qml:79
+#, kde-format
+msgid "Install Package"
+msgstr "Встановити пакунок"
+
+#: src/qml/components/ContainerActionsToolbar.qml:86
 #, kde-format
 msgid "Manage Binaries"
 msgstr "Керувати виконуваними файлами"
 
-#: src/qml/components/ContainerCard.qml:75
+#: src/qml/components/ContainerActionsToolbar.qml:93
+#, kde-format
+msgid "Reboot Container"
+msgstr "Перезапустити контейнер"
+
+#: src/qml/components/ContainerActionsToolbar.qml:100
+#, kde-format
+msgid "Upgrade Container"
+msgstr "Оновити контейнер"
+
+#: src/qml/components/ContainerActionsToolbar.qml:107
+#, kde-format
+msgid "Clone Container"
+msgstr "Клонувати контейнер"
+
+#: src/qml/components/ContainerActionsToolbar.qml:114
+#, kde-format
+msgid "Remove Container"
+msgstr "Вилучити контейнер"
+
+#: src/qml/components/ContainerCard.qml:20
+#: src/qml/DistroboxCreateDialog.qml:644
+#, kde-format
+msgid "Kapsule"
+msgstr "Kapsule"
+
+#: src/qml/components/ContainerCard.qml:20
+#: src/qml/DistroboxCreateDialog.qml:638
+#, kde-format
+msgid "Distrobox"
+msgstr "Distrobox"
+
+#: src/qml/components/ContainerCard.qml:93
 #, kde-format
 msgid "CPU: "
 msgstr "Процесор: "
 
-#: src/qml/components/ContainerCard.qml:92
+#: src/qml/components/ContainerCard.qml:110
 #, kde-format
 msgid "RAM: "
 msgstr "Пам’ять: "
 
-#: src/qml/components/MainGlobalDrawer.qml:47
+#: src/qml/components/ContainerListStatus.qml:26
+#, kde-format
+msgid "No container backend available"
+msgstr "Немає доступного рушія контейнерів"
+
+#: src/qml/components/ContainerListStatus.qml:27
+#, kde-format
+msgid ""
+"Kontainer needs either Podman or Docker for Distrobox, or a running Kapsule "
+"daemon.\n"
+"Please install one of them and click 'Refresh' (or restart the application)."
+msgstr ""
+"Kontainer потребує Podman або Docker для Distrobox чи запущеної фонової "
+"служби Kapsule.\n"
+"Встановіть один із цих засобів і натисніть «Оновити» (або перезапустіть "
+"програму)."
+
+#: src/qml/components/ContainerListStatus.qml:33
+#, kde-format
+msgid "No containers found"
+msgstr "Контейнерів не знайдено"
+
+#: src/qml/components/ContainerListStatus.qml:38
+#, kde-format
+msgid "Create Container"
+msgstr "Створити контейнер"
+
+#: src/qml/components/MainContainersPage.qml:65
+#, kde-format
+msgid "Containers"
+msgstr "Контейнери"
+
+#: src/qml/components/MainContainersPage.qml:73
+#, kde-format
+msgid "Create…"
+msgstr "Створити…"
+
+#: src/qml/components/MainContainersPage.qml:79
+#, kde-format
+msgid "Upgrade all…"
+msgstr "Оновити всі…"
+
+#: src/qml/components/MainGlobalDrawer.qml:29
+#, kde-format
+msgid "Create Container…"
+msgstr "Створити контейнер…"
+
+#: src/qml/components/MainGlobalDrawer.qml:35
+#, kde-format
+msgid "Create Distrobox Shortcut…"
+msgstr "Створити ярлик Distrobox…"
+
+#: src/qml/components/MainGlobalDrawer.qml:44
+#, kde-format
+msgid "Show Container Icons"
+msgstr "Показувати піктограми контейнерів"
+
+#: src/qml/components/MainGlobalDrawer.qml:51
 #, kde-format
 msgid "Show Container Status"
 msgstr "Показувати стан контейнерів"
 
-#: src/qml/DistroboxCreateDialog.qml:685
+#: src/qml/components/MainGlobalDrawer.qml:58
+#, kde-format
+msgid "Clone Container…"
+msgstr "Клонувати контейнер…"
+
+#: src/qml/components/MainGlobalDrawer.qml:67
+#, kde-format
+msgid "Open Distrobox Documentation"
+msgstr "Відкрити документацію Distrobox"
+
+#: src/qml/components/MainGlobalDrawer.qml:72
+#, kde-format
+msgid "Open Distrobox Useful Tips"
+msgstr "Відкрити корисні поради Distrobox"
+
+#: src/qml/components/MainGlobalDrawer.qml:80
+#, kde-format
+msgid "About Kontainer"
+msgstr "Про Kontainer"
+
+#: src/qml/DistroboxCloneDialog.qml:14
+#, kde-format
+msgid "Clone container"
+msgstr "Клонування контейнера"
+
+#: src/qml/DistroboxCloneDialog.qml:32
+#, kde-format
+msgid "No containers available to clone."
+msgstr "Немає контейнерів, які можна клонувати."
+
+#: src/qml/DistroboxCloneDialog.qml:62
+#, kde-format
+msgid "Select a container to clone."
+msgstr "Виберіть контейнер для клонування."
+
+#: src/qml/DistroboxCloneDialog.qml:68
+#, kde-format
+msgid "Choose a name for the cloned container."
+msgstr "Виберіть назву для клонованого контейнера."
+
+#: src/qml/DistroboxCloneDialog.qml:74
+#, kde-format
+msgid "Failed to launch clone command. Check your setup and try again."
+msgstr ""
+"Не вдалося запустити команду клонування. Перевірте налаштування й повторіть "
+"спробу."
+
+#: src/qml/DistroboxCloneDialog.qml:89
+#, kde-format
+msgid "Container"
+msgstr "Контейнер"
+
+#: src/qml/DistroboxCloneDialog.qml:107 src/qml/DistroboxCreateDialog.qml:654
+#, kde-format
+msgid "Name"
+msgstr "Назва"
+
+#: src/qml/DistroboxCloneDialog.qml:108
+#, kde-format
+msgid "fedora-clone"
+msgstr "fedora-clone"
+
+#: src/qml/DistroboxCreateDialog.qml:15
+#, kde-format
+msgid "Select image"
+msgstr "Виберіть образ"
+
+#: src/qml/DistroboxCreateDialog.qml:15
+#, kde-format
+msgid "Create new container"
+msgstr "Створення контейнера"
+
+#: src/qml/DistroboxCreateDialog.qml:84
+#, kde-format
+msgctxt "Short name of advanced option"
+msgid "systemd"
+msgstr "systemd"
+
+#: src/qml/DistroboxCreateDialog.qml:86
+#, kde-format
+msgctxt "Short name of advanced option"
+msgid "NVIDIA GPU"
+msgstr "відеокарта NVIDIA"
+
+#: src/qml/DistroboxCreateDialog.qml:88
+#, kde-format
+msgctxt "Short name of advanced option"
+msgid "arguments"
+msgstr "аргументи"
+
+#: src/qml/DistroboxCreateDialog.qml:92
+#, kde-format
+msgctxt "Short name of advanced option"
+msgid "custom home"
+msgstr "власна домашня тека"
+
+#: src/qml/DistroboxCreateDialog.qml:96
+#, kde-format
+msgid "%1 volume"
+msgid_plural "%1 volumes"
+msgstr[0] "%1 том"
+msgstr[1] "%1 томи"
+msgstr[2] "%1 томів"
+
+#: src/qml/DistroboxCreateDialog.qml:99
+#, kde-format
+msgctxt "Separator between enabled advanced options"
+msgid ", "
+msgstr ", "
+
+#: src/qml/DistroboxCreateDialog.qml:142 src/qml/KapsuleCreateDialog.qml:64
+#, kde-format
+msgid "Select a directory to mount"
+msgstr "Виберіть теку для монтування"
+
+#: src/qml/DistroboxCreateDialog.qml:157
+#, kde-format
+msgid "Choose .ini file"
+msgstr "Виберіть файл .ini"
+
+#: src/qml/DistroboxCreateDialog.qml:159
+#, kde-format
+msgid "INI files (*.ini)"
+msgstr "Файли INI (*.ini)"
+
+#: src/qml/DistroboxCreateDialog.qml:167
+#, kde-format
+msgid "Select custom home directory"
+msgstr "Виберіть власну домашню теку"
+
+#: src/qml/DistroboxCreateDialog.qml:175
+#, kde-format
+msgid "Select volume directory"
+msgstr "Виберіть теку для тому"
+
+#: src/qml/DistroboxCreateDialog.qml:193
+#, kde-format
+msgid "Back"
+msgstr "Назад"
+
+#: src/qml/DistroboxCreateDialog.qml:199 src/qml/KapsuleCreateDialog.qml:161
+#, kde-format
+msgid "Creating…"
+msgstr "Створення…"
+
+#: src/qml/DistroboxCreateDialog.qml:199 src/qml/KapsuleCreateDialog.qml:161
+#, kde-format
+msgid "Create"
+msgstr "Створити"
+
+#: src/qml/DistroboxCreateDialog.qml:206
+#, kde-format
+msgid "Assemble"
+msgstr "Зібрати"
+
+#: src/qml/DistroboxCreateDialog.qml:219 src/qml/KapsuleCreateDialog.qml:167
+#, kde-format
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: src/qml/DistroboxCreateDialog.qml:248
+#, kde-format
+msgid "Could not read the container options from the Kapsule daemon: %1"
+msgstr ""
+"Не вдалося отримати параметри контейнера від фонової служби Kapsule: %1"
+
+#: src/qml/DistroboxCreateDialog.qml:259 src/qml/KapsuleCreateDialog.qml:91
+#, kde-format
+msgid "The Kapsule daemon returned options that could not be read."
+msgstr "Не вдалося прочитати параметри, які повернула фонова служба Kapsule."
+
+#: src/qml/DistroboxCreateDialog.qml:306 src/qml/KapsuleCreateDialog.qml:137
+#, kde-format
+msgid "Use lowercase letters, digits and dashes, starting with a letter."
+msgstr ""
+"Використовуйте малі латинські літери, цифри й дефіси; першою має бути літера."
+
+#: src/qml/DistroboxCreateDialog.qml:310 src/qml/KapsuleCreateDialog.qml:141
+#, kde-format
+msgid "A Kapsule container with this name already exists."
+msgstr "Контейнер Kapsule з такою назвою вже існує."
+
+#: src/qml/DistroboxCreateDialog.qml:314 src/qml/KapsuleCreateDialog.qml:145
+#, kde-format
+msgid "Choose an image for the container."
+msgstr "Виберіть образ для контейнера."
+
+#: src/qml/DistroboxCreateDialog.qml:404
+#, kde-format
+msgid "Use custom image: %1"
+msgstr "Використати власний образ: %1"
+
+#: src/qml/DistroboxCreateDialog.qml:458
+#, kde-format
+msgid "Name and Image fields are required"
+msgstr "Поля «Назва» та «Образ» є обов’язковими"
+
+#: src/qml/DistroboxCreateDialog.qml:511
+#, kde-format
+msgid "Failed to create container. Please check your input and try again."
+msgstr ""
+"Не вдалося створити контейнер. Перевірте введені дані й повторіть спробу."
+
+#: src/qml/DistroboxCreateDialog.qml:603
+#, kde-format
+msgid "Creating container…"
+msgstr "Створення контейнера…"
+
+#: src/qml/DistroboxCreateDialog.qml:609
+#, kde-format
+msgid "This may take a few minutes"
+msgstr "Це може тривати кілька хвилин"
+
+#: src/qml/DistroboxCreateDialog.qml:655
+#, kde-format
+msgid "Fedora"
+msgstr "Fedora"
+
+#: src/qml/DistroboxCreateDialog.qml:669
+#, kde-format
+msgid "Image"
+msgstr "Образ"
+
+#: src/qml/DistroboxCreateDialog.qml:678
+#, kde-format
+msgid "Select container image…"
+msgstr "Виберіть образ контейнера…"
+
+#: src/qml/DistroboxCreateDialog.qml:693
+#, kde-format
+msgid "Custom image: %1"
+msgstr "Власний образ: %1"
+
+#: src/qml/DistroboxCreateDialog.qml:712 src/qml/DistroboxCreateDialog.qml:930
+#, kde-format
+msgid "Hide advanced options"
+msgstr "Сховати розширені параметри"
+
+#: src/qml/DistroboxCreateDialog.qml:712 src/qml/DistroboxCreateDialog.qml:930
+#, kde-format
+msgid "Show advanced options"
+msgstr "Показати розширені параметри"
+
+#: src/qml/DistroboxCreateDialog.qml:717
+#, kde-format
+msgid "Some advanced options are set"
+msgstr "Деякі розширені параметри задано"
+
+#: src/qml/DistroboxCreateDialog.qml:728
+#, kde-format
+msgid "Using advanced options: %1"
+msgstr "Використовуються розширені параметри: %1"
+
+#: src/qml/DistroboxCreateDialog.qml:728 src/qml/DistroboxCreateDialog.qml:943
+#, kde-format
+msgid "No advanced options set"
+msgstr "Розширені параметри не задано"
+
+#: src/qml/DistroboxCreateDialog.qml:738
+#, kde-format
+msgid "Container Integration"
+msgstr "Інтеграція контейнера"
+
+#: src/qml/DistroboxCreateDialog.qml:748
+#, kde-format
+msgid "Enable systemd init support"
+msgstr "Увімкнути підтримку systemd як init"
+
+#: src/qml/DistroboxCreateDialog.qml:754
+#, kde-format
+msgid "Use systemd as the container's init system"
+msgstr "Використовувати systemd як систему ініціалізації контейнера"
+
+#: src/qml/DistroboxCreateDialog.qml:760
+#, kde-format
+msgid "GPU"
+msgstr "Відеокарта"
+
+#: src/qml/DistroboxCreateDialog.qml:770
+#, kde-format
+msgid "Enable NVIDIA GPU support"
+msgstr "Увімкнути підтримку відеокарт NVIDIA"
+
+#: src/qml/DistroboxCreateDialog.qml:776
+#, kde-format
+msgid "Enable NVIDIA GPU access inside the container"
+msgstr "Надати контейнеру доступ до відеокарти NVIDIA"
+
+#: src/qml/DistroboxCreateDialog.qml:783
+#, kde-format
+msgid "Additional Configuration"
+msgstr "Додаткові налаштування"
+
+#: src/qml/DistroboxCreateDialog.qml:791
+#, kde-format
+msgid "Additional arguments (optional)"
+msgstr "Додаткові аргументи (необов’язково)"
+
+#: src/qml/DistroboxCreateDialog.qml:797
+#, kde-format
+msgid "Pass additional arguments to the container creation command"
+msgstr "Передати додаткові аргументи команді створення контейнера"
+
+#: src/qml/DistroboxCreateDialog.qml:804
+#, kde-format
+msgid "Custom Home"
+msgstr "Власна домашня тека"
+
+#: src/qml/DistroboxCreateDialog.qml:815
+#, kde-format
+msgid "Use custom home directory"
+msgstr "Використовувати власну домашню теку"
+
+#: src/qml/DistroboxCreateDialog.qml:826
+#, kde-format
+msgid "Clear custom home directory"
+msgstr "Очистити власну домашню теку"
+
+#: src/qml/DistroboxCreateDialog.qml:834
+#, kde-format
+msgid "By default, the container will use your home directory"
+msgstr "Типово контейнер використовуватиме вашу домашню теку"
+
+#: src/qml/DistroboxCreateDialog.qml:842
+#, kde-format
+msgid "Additional Volumes"
+msgstr "Додаткові томи"
+
+#: src/qml/DistroboxCreateDialog.qml:875 src/qml/DistroboxCreateDialog.qml:881
+#: src/qml/DistroboxCreateDialog.qml:1057
+#: src/qml/DistroboxCreateDialog.qml:1063
+#, kde-format
+msgid "Remove volume"
+msgstr "Вилучити том"
+
+#: src/qml/DistroboxCreateDialog.qml:891 src/qml/DistroboxCreateDialog.qml:1072
+#, kde-format
+msgid "Add Volume"
+msgstr "Додати том"
+
+#: src/qml/DistroboxCreateDialog.qml:899 src/qml/DistroboxCreateDialog.qml:1082
+#, kde-format
+msgid "Mount additional directories inside the container"
+msgstr "Змонтувати додаткові теки всередині контейнера"
+
+#: src/qml/DistroboxCreateDialog.qml:910 src/qml/DistroboxCreateDialog.qml:1180
+#: src/qml/KapsuleConfigDialog.qml:61 src/qml/KapsuleImagesDialog.qml:242
+#, kde-format
+msgid "Retry"
+msgstr "Повторити"
+
+#: src/qml/DistroboxCreateDialog.qml:920
+#, kde-format
+msgid "Loading Kapsule options…"
+msgstr "Завантаження параметрів Kapsule…"
+
+#: src/qml/DistroboxCreateDialog.qml:942
+#, kde-format
+msgctxt "Separator between modified advanced options"
+msgid ", "
+msgstr ", "
+
+#: src/qml/DistroboxCreateDialog.qml:942
+#, kde-format
+msgid "Modified advanced options: %1"
+msgstr "Змінені розширені параметри: %1"
+
+#: src/qml/DistroboxCreateDialog.qml:1000 src/qml/KapsuleCreateDialog.qml:263
+#, kde-format
+msgid "Add…"
+msgstr "Додати…"
+
+#: src/qml/DistroboxCreateDialog.qml:1024 src/qml/KapsuleCreateDialog.qml:287
+#, kde-format
+msgid "Remove"
+msgstr "Вилучити"
+
+#: src/qml/DistroboxCreateDialog.qml:1118
+#, kde-format
+msgid ""
+"Use Assemble to pick a distrobox.ini manifest. Kontainer will run "
+"\"distrobox assemble create --file <manifest>\" to build every container "
+"listed there."
+msgstr ""
+"Скористайтеся кнопкою «Зібрати», щоб вибрати маніфест distrobox.ini. "
+"Kontainer виконає \"distrobox assemble create --file <manifest>\", щоб "
+"створити всі контейнери, перелічені в ньому."
+
+#: src/qml/DistroboxCreateDialog.qml:1133
+#, kde-format
+msgid "Command preview"
+msgstr "Попередній перегляд команди"
+
+#: src/qml/DistroboxCreateDialog.qml:1161
+#, kde-format
+msgid ""
+"Browse the <a href=\"https://images.linuxcontainers.org/\">full image "
+"catalog</a>, or enter a custom image."
+msgstr ""
+"Перегляньте <a href=\"https://images.linuxcontainers.org/\">повний каталог "
+"образів</a> або введіть власний образ."
+
+#: src/qml/DistroboxCreateDialog.qml:1162
+#, kde-format
+msgid ""
+"This list shows images reported as compatible by Distrobox. You can also "
+"enter a custom image."
+msgstr ""
+"У цьому списку — образи, сумісні за даними Distrobox. Також можна ввести "
+"власний образ."
+
+#: src/qml/DistroboxCreateDialog.qml:1174
+#, kde-format
+msgid ""
+"No compatible images were returned by Distrobox. Retry or enter a custom "
+"image below."
+msgstr ""
+"Distrobox не повернув жодного сумісного образу. Повторіть спробу або введіть "
+"власний образ нижче."
+
+#: src/qml/DistroboxCreateDialog.qml:1190
 #, kde-format
 msgid "Search or type a custom image…"
 msgstr "Шукати або ввести власний образ…"
+
+#: src/qml/DistroboxCreateDialog.qml:1257
+#, kde-format
+msgid "Type to search for images"
+msgstr "Почніть вводити, щоб шукати образи"
+
+#: src/qml/DistroboxRemoveDialog.qml:15
+#, kde-format
+msgid "Remove container"
+msgstr "Вилучення контейнера"
+
+#: src/qml/DistroboxRemoveDialog.qml:38
+#, kde-format
+msgid "Container %1 is running"
+msgstr "Контейнер %1 працює"
+
+#: src/qml/DistroboxRemoveDialog.qml:40
+#, kde-format
+msgid "Remove Kapsule container %1?"
+msgstr "Вилучити контейнер Kapsule %1?"
+
+#: src/qml/DistroboxRemoveDialog.qml:41
+#, kde-format
+msgid "Are you sure you want to remove %1?"
+msgstr "Ви справді хочете вилучити %1?"
+
+#: src/qml/DistroboxRemoveDialog.qml:48
+#, kde-format
+msgid ""
+"Kapsule may list Incus instances created outside Kontainer. Verify this is "
+"the instance you intend to remove. Stop it before removing it."
+msgstr ""
+"Kapsule може показувати екземпляри Incus, створені не в Kontainer. "
+"Переконайтеся, що хочете вилучити саме цей екземпляр. Перед вилученням "
+"зупиніть його."
+
+#: src/qml/DistroboxRemoveDialog.qml:55
+#, kde-format
+msgid "Stop the container before removing it."
+msgstr "Зупиніть контейнер, перш ніж вилучати його."
+
+#: src/qml/DistroboxRemoveDialog.qml:62
+#, kde-format
+msgid "This action cannot be undone."
+msgstr "Цю дію неможливо скасувати."
+
+#: src/qml/DistroboxShortcutDialog.qml:19
+#, kde-format
+msgid "Create Distrobox Shortcuts"
+msgstr "Створення ярликів Distrobox"
+
+#: src/qml/DistroboxShortcutDialog.qml:38
+#, kde-format
+msgid "Create shortcuts for all containers"
+msgstr "Створити ярлики для всіх контейнерів"
+
+#: src/qml/DistroboxShortcutDialog.qml:48
+#, kde-format
+msgid "Alternatively, select a specific container:"
+msgstr "Або виберіть окремий контейнер:"
+
+#: src/qml/ErrorDialog.qml:15
+#, kde-format
+msgid "Error"
+msgstr "Помилка"
+
+#: src/qml/ErrorDialog.qml:19
+#, kde-format
+msgid ""
+"Failed to create container.\n"
+"Please check your input and try again."
+msgstr ""
+"Не вдалося створити контейнер.\n"
+"Перевірте введені дані й повторіть спробу."
+
+#: src/qml/FilePickerDialog.qml:12
+#, kde-format
+msgid "Choose Package"
+msgstr "Виберіть пакунок"
+
+#: src/qml/FilePickerDialog.qml:13
+#, kde-format
+msgid "Package files"
+msgstr "Файли пакунків"
+
+#: src/qml/KapsuleConfigDialog.qml:14
+#, kde-format
+msgid "Kapsule Configuration"
+msgstr "Налаштування Kapsule"
+
+#: src/qml/KapsuleConfigDialog.qml:46 src/qml/KapsuleImagesDialog.qml:230
+#, kde-format
+msgid "Loading configuration…"
+msgstr "Завантаження налаштувань…"
+
+#: src/qml/KapsuleConfigDialog.qml:70 src/qml/KapsuleImagesDialog.qml:249
+#, kde-format
+msgid "No configuration found."
+msgstr "Налаштувань не знайдено."
+
+#: src/qml/KapsuleCreateDialog.qml:22
+#, kde-format
+msgid "Create new Kapsule container"
+msgstr "Створення контейнера Kapsule"
+
+#: src/qml/KapsuleCreateDialog.qml:83
+#, kde-format
+msgid "Could not read the container options from the Kapsule daemon."
+msgstr "Не вдалося отримати параметри контейнера від фонової служби Kapsule."
+
+#: src/qml/KapsuleCreateDialog.qml:187
+#, kde-format
+msgid "Name:"
+msgstr "Назва:"
+
+#: src/qml/KapsuleCreateDialog.qml:188
+#, kde-format
+msgid "e.g. dev, gaming"
+msgstr "наприклад: dev, gaming"
+
+#: src/qml/KapsuleCreateDialog.qml:195
+#, kde-format
+msgid "Image:"
+msgstr "Образ:"
+
+#: src/qml/KapsuleCreateDialog.qml:208
+#, kde-format
+msgid ""
+"Images come from images.linuxcontainers.org. Other options below are "
+"provided by the Kapsule daemon."
+msgstr ""
+"Джерело образів — images.linuxcontainers.org. Інші параметри нижче надає "
+"фонова служба Kapsule."
+
+#: src/qml/KapsuleImagesDialog.qml:14
+#, kde-format
+msgid "Manage Kapsule"
+msgstr "Керування Kapsule"
+
+#: src/qml/KapsuleImagesDialog.qml:50
+#, kde-format
+msgid "The image list returned by Kapsule could not be read."
+msgstr "Не вдалося прочитати список образів, який повернула служба Kapsule."
+
+#: src/qml/KapsuleImagesDialog.qml:64
+#, kde-format
+msgid "%1 bytes"
+msgstr "%1 Б"
+
+#: src/qml/KapsuleImagesDialog.qml:66
+#, kde-format
+msgid "%1 KiB"
+msgstr "%1 КіБ"
+
+#: src/qml/KapsuleImagesDialog.qml:68
+#, kde-format
+msgid "%1 MiB"
+msgstr "%1 МіБ"
+
+#: src/qml/KapsuleImagesDialog.qml:69
+#, kde-format
+msgid "%1 GiB"
+msgstr "%1 ГіБ"
+
+#: src/qml/KapsuleImagesDialog.qml:74
+#, kde-format
+msgid "Default container"
+msgstr "Типовий контейнер"
+
+#: src/qml/KapsuleImagesDialog.qml:76
+#, kde-format
+msgid "Default image"
+msgstr "Типовий образ"
+
+#: src/qml/KapsuleImagesDialog.qml:107
+#, kde-format
+msgid "The Kapsule service changed. Review the image and confirm again."
+msgstr "Служба Kapsule змінилася. Перевірте образ і підтвердьте дію ще раз."
+
+#: src/qml/KapsuleImagesDialog.qml:120
+#, kde-format
+msgid "Operation in progress…"
+msgstr "Виконується операція…"
+
+#: src/qml/KapsuleImagesDialog.qml:162
+#, kde-format
+msgid ""
+"The result is unknown and the operation may still be running. Verify its "
+"status outside Kontainer. If it has finished, restart Kontainer to unlock "
+"image operations. %1"
+msgstr ""
+"Результат невідомий, і операція, можливо, ще триває. Перевірте її стан поза "
+"Kontainer. Якщо вона вже завершилася, перезапустіть Kontainer, щоб "
+"розблокувати операції з образами. %1"
+
+#: src/qml/KapsuleImagesDialog.qml:172
+#, kde-format
+msgid ""
+"Refresh request completed. Some images may not have updated; verify the "
+"image list."
+msgstr ""
+"Запит на оновлення виконано. Деякі образи могли не оновитися; перевірте "
+"список образів."
+
+#: src/qml/KapsuleImagesDialog.qml:173
+#, kde-format
+msgid "Image operation completed."
+msgstr "Операцію з образом завершено."
+
+#: src/qml/KapsuleImagesDialog.qml:178
+#, kde-format
+msgid "The image operation failed."
+msgstr "Не вдалося виконати операцію з образом."
+
+#: src/qml/KapsuleImagesDialog.qml:185
+#, kde-format
+msgid "Select an image directory"
+msgstr "Виберіть теку з образом"
+
+#: src/qml/KapsuleImagesDialog.qml:190
+#, kde-format
+msgid "The selected directory could not be read."
+msgstr "Не вдалося прочитати вибрану теку."
+
+#: src/qml/KapsuleImagesDialog.qml:198
+#, kde-format
+msgid "Confirm image operation"
+msgstr "Підтвердження операції з образом"
+
+#: src/qml/KapsuleImagesDialog.qml:211
+#, kde-format
+msgid "Import '%1' as '%2'? An existing alias may be replaced."
+msgstr "Імпортувати «%1» як «%2»? Наявний псевдонім може бути замінено."
+
+#: src/qml/KapsuleImagesDialog.qml:213
+#, kde-format
+msgid ""
+"Delete image %1? This shared Incus image and all its aliases may be used by "
+"other applications. Deleting its fingerprint affects every alias and cannot "
+"be undone."
+msgstr ""
+"Видалити образ %1? Цей спільний образ Incus і всі його псевдоніми можуть "
+"використовувати інші програми. Видалення за відбитком стосується всіх "
+"псевдонімів, і скасувати його неможливо."
+
+#: src/qml/KapsuleImagesDialog.qml:215
+#, kde-format
+msgid ""
+"Refresh all auto-update images in the shared Incus cache? This may change "
+"images used by other applications."
+msgstr ""
+"Оновити всі образи з автоматичним оновленням у спільному кеші Incus? Це може "
+"змінити образи, які використовують інші програми."
+
+#: src/qml/KapsuleImagesDialog.qml:216
+#, kde-format
+msgid ""
+"Refresh images matching '%1' in the shared Incus cache? This may affect "
+"multiple images used by other applications."
+msgstr ""
+"Оновити образи, що відповідають «%1», у спільному кеші Incus? Це може "
+"вплинути на кілька образів, які використовують інші програми."
+
+#: src/qml/KapsuleImagesDialog.qml:226
+#, kde-format
+msgid "Configuration"
+msgstr "Налаштування"
+
+#: src/qml/KapsuleImagesDialog.qml:288
+#, kde-format
+msgid "Image listing is not available from this Kapsule service."
+msgstr "Ця служба Kapsule не надає списку образів."
+
+#: src/qml/KapsuleImagesDialog.qml:294
+#, kde-format
+msgid "Images"
+msgstr "Образи"
+
+#: src/qml/KapsuleImagesDialog.qml:298
+#, kde-format
+msgid "Refresh image list"
+msgstr "Оновити список образів"
+
+#: src/qml/KapsuleImagesDialog.qml:305
+#, kde-format
+msgid "Delete selected image…"
+msgstr "Видалити вибраний образ…"
+
+#: src/qml/KapsuleImagesDialog.qml:312
+#, kde-format
+msgid "Loading images…"
+msgstr "Завантаження образів…"
+
+#: src/qml/KapsuleImagesDialog.qml:322
+#, kde-format
+msgid "No images found."
+msgstr "Образів не знайдено."
+
+#: src/qml/KapsuleImagesDialog.qml:340
+#, kde-format
+msgid "No aliases"
+msgstr "Немає псевдонімів"
+
+#: src/qml/KapsuleImagesDialog.qml:366
+#, kde-format
+msgid "Import image"
+msgstr "Імпорт образу"
+
+#: src/qml/KapsuleImagesDialog.qml:370
+#, kde-format
+msgid "Image alias"
+msgstr "Псевдонім образу"
+
+#: src/qml/KapsuleImagesDialog.qml:382
+#, kde-format
+msgid "Select image directory…"
+msgstr "Вибрати теку з образом…"
+
+#: src/qml/KapsuleImagesDialog.qml:389
+#, kde-format
+msgid "Import image…"
+msgstr "Імпортувати образ…"
+
+#: src/qml/KapsuleImagesDialog.qml:405
+#, kde-format
+msgid "Refresh cached image"
+msgstr "Оновлення кешованого образу"
+
+#: src/qml/KapsuleImagesDialog.qml:409
+#, kde-format
+msgid "Server and alias (server:alias)"
+msgstr "Сервер і псевдонім (сервер:псевдонім)"
+
+#: src/qml/KapsuleImagesDialog.qml:420
+#, kde-format
+msgid "Refresh cached image…"
+msgstr "Оновити кешований образ…"
+
+#: src/qml/KapsuleImagesDialog.qml:427
+#, kde-format
+msgid "Refresh all…"
+msgstr "Оновити всі…"
+
+#: src/qml/Main.qml:128
+#, kde-format
+msgid ""
+"The Kapsule operation's result is unknown and it may still be running. "
+"Verify its status before trying again. If it has finished, restart Kontainer "
+"to unlock the action. %1"
+msgstr ""
+"Результат операції Kapsule невідомий, і вона, можливо, ще триває. Перевірте "
+"її стан, перш ніж повторювати спробу. Якщо вона вже завершилася, "
+"перезапустіть Kontainer, щоб розблокувати дію. %1"
+
+#: src/qml/Main.qml:136
+#, kde-format
+msgid "The Kapsule operation failed."
+msgstr "Не вдалося виконати операцію Kapsule."
+
+#: src/qml/Main.qml:188
+#, kde-format
+msgid "Failed to remove container"
+msgstr "Не вдалося вилучити контейнер"
